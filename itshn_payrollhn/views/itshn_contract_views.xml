@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View itshn.contract View List -->
+    <record id="view_itshn_contract_list" model="ir.ui.view">
+        <field name="name">view.itshn.contract.list</field>
+        <field name="model">itshn.contract</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="state" optional="show" widget="badge" decoration-success="state == 'active'"  decoration-muted="state == 'done'" decoration-warning="state == 'progress'" decoration-info="state == 'draft'" decoration-danger="state=='cancel'" />
+            </list>
+        </field>
+    </record>
+
+    <!-- View itshn.contract form -->
+    <record id="view_itshn_contract_form" model="ir.ui.view">
+        <field name="name">view.itshn.contract.form</field>
+        <field name="model">itshn.contract</field>
+        <field name="arch" type="xml">
+            <form string="Contrato">
+                  <header>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,progress,pending,active,done"/>
+                    <button name="action_request_authorization"
+                            string="Solicitar Autorización"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <!-- action_set_to_pending -->
+                    <button name="action_set_to_pending"
+                            string="Pendiente de Autorizar"
+                            type="object"
+                            class="btn-warning"
+                            invisible="state != 'progress'"/>
+                        
+
+                    <button name="action_mark_active" string="Marcar como Activo" type="object" class="btn-success" invisible="not (state == 'pending' or state == 'in_pause')"/>
+                    
+                    <button name="action_pause" string="Pausar Contrato" type="object" class="btn-secondary" invisible="state != 'active'"/>
+
+                    <button name="action_finish" string="Terminar Contrato" type="object" class="btn-secondary" invisible="not (state == 'active' or state == 'in_pause')"/>
+
+                    <button name="action_cancel"
+                            string="Cancelar"
+                            type="object"
+                            class="btn-danger"
+                            confirm="¿Está seguro que desea cancelar este contrato?"
+                            invisible="state == 'draft' or state == 'cancel'"/>
+
+                    <button name="action_reset_to_draft"
+                            string="Restablecer a Borrador"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="state != 'cancel'"/>
+                </header>
+                    
+                <sheet>
+
+                <div class="oe_title">
+                        <span class="o_form_label">Contrato</span>
+                        <h1 class="d-flex">
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="first_name"/>
+                            <field name="last_name"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="workday_id"/>
+                            <field name="schedule_id"/>
+
+                        </group>
+                        <group>
+                            
+                            <field name="area_id"/>
+                            <field name="department_id"/>
+                            <field name="job_id" readonly="1" />
+                            <field name="contract_type" invisible="1"/>
+                            <field name="contract_type_id"/>
+                            <field name="paid_in_currency_id"/>
+                            <field name="overtime_hours"/>
+                            <field name="compensatory_hours"/>
+
+                        </group>
+                        <notebook>
+                            <page string="Información salarial"> 
+                            <group>
+                                    <field name="currency" />
+                                    <field name="salary_monthly"/>
+                                    <field name="salary_biweekly" readonly="1"/>
+                                    <field name="salary_daily" readonly="1"/>
+                                    <field name="salary_per_hour" readonly="1"/>
+                                    </group>
+                            </page>
+                            <page string="Información bancaria">
+                                <group >
+                                    <field name="bank_id"/>
+                                    <field name="account_type" />
+                                    <!-- <field name="currency" /> -->
+                                    <field name="bank_account_number" />
+                                </group>
+                            </page>
+                            <page string="Nóminas">
+                                <field name="structure_ids">
+                                    <list editable="bottom">
+                                        <field name="structure_id"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook> 
+                        
+                        
+                        
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- View itshn.contract search -->
+    <record id="view_itshn_contract_search" model="ir.ui.view">
+        <field name="name">view.itshn.contract.search</field>
+        <field name="model">itshn.contract</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                        <field name="employee_id"/>
+                        <field name="first_name"/>
+                        <field name="last_name"/>
+                        <field name="start_date"/>
+                        <field name="end_date"/>
+                        <field name="schedule_id"/>
+                        <field name="department_id"/>
+                        <field name="job_id"/>
+                        <field name="contract_type_id"/>
+                <group expand="1" string="Group By">
+                    <filter string="Name" name="name" domain="[]" context="{'group_by':'name'}"/>
+
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action itshn.contract -->
+    <record id="action_itshn_contract" model="ir.actions.act_window">
+        <field name="name">Contratos</field>
+        <field name="res_model">itshn.contract</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea y gestiona los contratos de los empleados.
+            </p>
+        </field>
+    </record>
+
+</odoo>

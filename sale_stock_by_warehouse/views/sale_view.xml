@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+        <record id="view_order_form_inherit_sale_stock_qty" model="ir.ui.view" >
+            <field name="name">sale.forms.sale.line.stock.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale_stock.view_order_form_inherit_sale_stock_qty"/>
+            <field name="arch" type="xml">
+
+                <!-- <xpath expr="//page/field[@name='order_line']/tree/widget[@name='qty_at_date_widget']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath> -->
+                <xpath expr="//page/field[@name='order_line']/list/field[@name='qty_delivered']" position="after">
+                    <field name="sale_line_stock_widget" column_invisible="True"/>
+                    <widget name="sale_line_stock_widget_js" width="20px"/>
+                    
+                </xpath>
+
+                <!--<xpath expr="//page/field[@name='order_line']/tree/field[@name='qty_to_invoice']" position="after">
+                    <field name="stock_widget" widget="stock" style="white-space: normal;" />
+                </xpath>-->
+
+            </field>
+        </record>
+
+</odoo>

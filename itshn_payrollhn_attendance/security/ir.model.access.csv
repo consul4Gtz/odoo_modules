@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_itshn_attendance_manager,itshn_attendance_manager,model_itshn_attendance,group_payrollhn_attendance_admin,1,1,1,1
+access_itshn_attendance_supervisor,itshn_attendance_supervisor,model_itshn_attendance,group_payrollhn_attendance_supervisor,1,0,0,0
+

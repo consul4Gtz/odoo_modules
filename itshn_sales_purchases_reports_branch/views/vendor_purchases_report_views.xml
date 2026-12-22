@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View vendor.purchases.report View List -->
+    <record id="view_vendor_purchases_report_list" model="ir.ui.view">
+        <field name="name">view.vendor.purchases.report.list</field>
+        <field name="model">vendor.purchases.report</field>
+        <field name="arch" type="xml">
+            <list create="false">
+                <field name="type"/>
+                <field name="document"/>
+                <field name="reference"/>
+                <field name="accounting_date" width="200"/>
+                <field name="due_date" width="200"/>
+                <field name="supplier" width="320"/>
+                <field name="subtotal" sum="subtotal" widget="monetary" options="{'currency_field': 'currency_local_id'}"/>
+                <field name="tax_total" sum="tsx_total" widget="monetary" options="{'currency_field': 'currency_local_id'}" />
+                <field name="total" sum="total" widget="monetary" options="{'currency_field': 'currency_local_id'}"/>
+                <field name="payment_state"/>
+                <field name="currency" column_invisible="1"/>
+                <field name="currency_local_id" column_invisible="1"/> 
+            </list>
+        </field>
+    </record>
+
+    <!-- View vendor.purchases.report search -->
+    <record id="view_vendor_purchases_report_search" model="ir.ui.view">
+        <field name="name">view.vendor.purchases.report.search</field>
+        <field name="model">vendor.purchases.report</field>
+        <field name="arch" type="xml">
+            <search>
+                 <field name="type"/>
+                <field name="document"/>
+                <field name="accounting_date"/>
+                <field name="due_date"/>
+                <field name="supplier"/>
+                <field name="subtotal"/>
+                <field name="tax_total"/>
+                <field name="payment_state"/>
+
+                <group expand="1" string="Group By">
+                    <filter string="Tipo" name="type" domain="[]" context="{'group_by':'type'}"/>
+                    <filter string="Documento" name="document" domain="[]" context="{'group_by':'document'}"/>
+                    <filter string="Proveedor" name="supplier" domain="[]" context="{'group_by':'supplier'}"/>
+                    <filter string="Fecha Contabilización" name="accounting_date" domain="[]" context="{'group_by':'accounting_date'}"/>
+                    <filter string="Estado de Pago" name="payment_state" domain="[]" context="{'group_by':'payment_state'}"/>
+
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action vendor.purchases.report -->
+    <record id="action_vendor_purchases_report" model="ir.actions.act_window">
+        <field name="name">Reporte de Compras por Proveedor</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">vendor.purchases.report</field>
+        <field name="view_mode">list</field>
+    </record>
+
+</odoo>

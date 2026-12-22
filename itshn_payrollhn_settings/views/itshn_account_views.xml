@@ -1,0 +1,90 @@
+<odoo>
+
+    <!-- ========================================================= -->
+    <!-- VISTA list (LISTA)                                        -->
+    <!-- ========================================================= -->
+    <record id="view_itshn_account_list" model="ir.ui.view">
+        <field name="name">itshn.payroll.account.list</field>
+        <field name="model">itshn.payroll.account</field>
+        <field name="arch" type="xml">
+            <list string="Configuración contable de nómina">
+                <field name="name"/>
+                <field name="structure_id"/>
+                <field name="area_id"/>
+                <field name="department_id"/>
+                <!-- <field name="analytic_account_id"/> -->
+                <field name="employee_id"/>
+                <!-- <field name="value_type_id"/> -->
+                <field name="rule_type"/>
+                <field name="rule_item_id"/>
+                <field name="debit_account_id"/>
+                <field name="credit_account_id"/>
+            </list>
+        </field>
+    </record>
+    
+    <!-- VISTA FORM (FORMULARIO)                                   -->
+    <!-- ========================================================= -->
+    <record id="view_itshn_account_form" model="ir.ui.view">
+        <field name="name">itshn.payroll.account.form</field>
+        <field name="model">itshn.payroll.account</field>
+        <field name="arch" type="xml">
+            <form string="Configuración Contable">
+                <sheet>
+                    <div class="oe_title">
+                        <span class="o_form_label"></span>
+                        <h1 class="d-flex">
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="General">
+                            <field name="structure_id" options="{'no_create': True}"/>
+                            <field name="area_id" options="{'no_create': True}"/>
+                            <field name="department_id" options="{'no_create': True}" />
+                            <!-- <field name="analytic_account_id" options="{'no_create': True}"/> -->
+                        </group>
+
+                        <group string="Empleado">
+                            <field name="employee_id" options="{'no_create': True}" domain="[('id', 'in', employee_domain_ids)]"  />
+                            <field name="partner_id" readonly="0"/>
+                        </group>
+                    </group>
+
+                    <group string="Concepto">
+                        <field name="rule_type"/>
+                        <field name="rule_item_id" options="{'no_create': True}" domain="[('structure_id', '=', structure_id), ('type', '=', rule_type)]"/>
+                    </group>
+
+                    <group string="Cuentas Contables">
+                        <group>
+                            <field name="debit_account_id"/>
+                            <field name="analytic_distribution_debit" widget="analytic_distribution"/>
+                        </group>
+                        <group>
+                            <field name="credit_account_id"/>
+                            <field name="analytic_distribution_credit" widget="analytic_distribution"/>
+                        </group>
+                        
+                        
+                    </group>
+
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========================================================= -->
+    <!-- ACCIÓN                                                     -->
+    <!-- ========================================================= -->
+    <record id="action_itshn_account" model="ir.actions.act_window">
+        <field name="name">Contabilización de nómina</field>
+        <field name="res_model">itshn.payroll.account</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+             <p class="o_view_nocontent_smiling_face">Gestione la contabilizacion de nómina</p>
+        </field>
+    </record>
+
+</odoo>

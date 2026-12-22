@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Definir una secuencia para los códigos de los bancos -->
+        <record id="sequence_bank_code" model="ir.sequence">
+            <field name="name">Bank Code Sequence</field>
+            <field name="code">itshn.bank.code</field>
+            <field name="prefix">B</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

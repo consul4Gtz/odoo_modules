@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- View stock.picking form -->
+    <record id="view_stock_picking_form_" model="ir.ui.view">
+        <field name="name">view.stock.picking.form.inherit</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="is_special_customer" invisible="1"/>
+                <field name="final_consumer_name" invisible="not is_special_customer" readonly="state in ('done', 'cancel')"/>
+                <field name="final_consumer_rtn" invisible="not is_special_customer" readonly="state in ('done', 'cancel')"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

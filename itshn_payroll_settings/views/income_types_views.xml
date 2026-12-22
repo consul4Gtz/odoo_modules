@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View itshn.income.types View Tree -->
+    <record id="view_itshn_income_types_tree" model="ir.ui.view">
+        <field name="name">view.itshn.income.types.tree</field>
+        <field name="model">itshn.income.types</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="id" width="25"/>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- View itshn.income.types form -->
+    <record id="view_itshn_income_types_form" model="ir.ui.view">
+        <field name="name">view.itshn.income.types.form</field>
+        <field name="model">itshn.income.types</field>
+        <field name="arch" type="xml">
+            <form string="Ingreso tipo">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                            <field name="name"/>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- View itshn.income.types search -->
+    <!-- <record id="view_itshn_income_types_search" model="ir.ui.view">
+        <field name="name">view.itshn.income.types.search</field>
+        <field name="model">itshn.income.types</field>
+        <field name="arch" type="xml">
+            <search>
+                <group expand="1" string="Group By">
+                    <filter string="Name" name="name" domain="[]" context="{'group_by':'name'}"/>
+                </group>
+            </search>
+        </field>
+    </record> -->
+
+    <!-- Action itshn.income.types -->
+    <record id="action_income_types" model="ir.actions.act_window">
+        <field name="name">Tipos de Ingreso</field>
+        <field name="res_model">itshn.income.types</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea los diferentes tipos de ingresos.
+            </p>
+        </field>
+    </record>
+    
+
+
+</odoo>

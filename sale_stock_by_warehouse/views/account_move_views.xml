@@ -1,0 +1,16 @@
+<odoo>
+
+    <record id="view_account_move_line_form_inherit_widget" model="ir.ui.view">
+        <field name="name">account.move.line.form.inherit.widget</field>
+        <field name="model">account.move</field>
+         <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='quantity']" position="after">
+                    <field name="sale_line_stock_widget" column_invisible="True"/>
+                    <field name="widget" width="40px" widget="sale_line_stock_widget_invoice_js" column_invisible="parent.move_type != 'out_invoice'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+
+<!-- out_invoice -->

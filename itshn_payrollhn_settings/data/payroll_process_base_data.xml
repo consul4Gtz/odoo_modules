@@ -1,0 +1,75 @@
+<odoo noupdate="1">
+
+    <!-- Sueldo mes -->
+    <record id="itshn_payroll_process_salary_monthly" model="itshn.payroll.process">
+        <field name="name">Sueldo mes</field>
+        <field name="code">salary_monthly</field>
+        <field name="process_type">base</field>
+        <field name="description">Toma el salario mensual definido en el contrato (salary_monthly).</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- Sueldo 15nal -->
+    <record id="itshn_payroll_process_salary_biweekly" model="itshn.payroll.process">
+        <field name="name">Sueldo 15nal</field>
+        <field name="code">salary_biweekly</field>
+        <field name="process_type">base</field>
+        <field name="description">Toma el salario quincenal definido en el contrato (salary_biweekly).</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- Sueldo día -->
+    <record id="itshn_payroll_process_salary_daily" model="itshn.payroll.process">
+        <field name="name">Sueldo día</field>
+        <field name="code">salary_daily</field>
+        <field name="process_type">base</field>
+        <field name="description">Toma el salario diario definido en el contrato (salary_daily).</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- Sueldo hora -->
+    <record id="itshn_payroll_process_salary_hour" model="itshn.payroll.process">
+        <field name="name">Sueldo hora</field>
+        <field name="code">salary_hour</field>
+        <field name="process_type">base</field>
+        <field name="description">Calcula el salario por hora a partir del salario diario (salary_daily / 8).</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- HE25 -->
+    <record id="itshn_payroll_process_he25" model="itshn.payroll.process">
+        <field name="name">HE25</field>
+        <field name="code">he25</field>
+        <field name="process_type">base</field>
+        <field name="description">Horas extra al 25%. Por ahora devolverá 0 hasta conectar con asistencia.</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- HE50 -->
+    <record id="itshn_payroll_process_he50" model="itshn.payroll.process">
+        <field name="name">HE50</field>
+        <field name="code">he50</field>
+        <field name="process_type">base</field>
+        <field name="description">Horas extra al 50%. Por ahora devolverá 0 hasta conectar con asistencia.</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- HE75 -->
+    <record id="itshn_payroll_process_he75" model="itshn.payroll.process">
+        <field name="name">HE75</field>
+        <field name="code">he75</field>
+        <field name="process_type">base</field>
+        <field name="description">Horas extra al 75%. Por ahora devolverá 0 hasta conectar con asistencia.</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- HE100 -->
+    <record id="itshn_payroll_process_he100" model="itshn.payroll.process">
+        <field name="name">HE100</field>
+        <field name="code">he100</field>
+        <field name="process_type">base</field>
+        <field name="description">Horas extra al 100%. Por ahora devolverá 0 hasta conectar con asistencia.</field>
+        <field name="active">True</field>
+    </record>
+
+</odoo>

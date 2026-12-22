@@ -1,0 +1,52 @@
+<odoo>
+
+    <!-- Vista árbol -->
+    <record id="view_itshn_payroll_process_list" model="ir.ui.view">
+        <field name="name">itshn.payroll.process.list</field>
+        <field name="model">itshn.payroll.process</field>
+        <field name="arch" type="xml">
+            <list string="Procesos de Cálculo">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="process_type"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista formulario -->
+    <record id="view_itshn_payroll_process_form" model="ir.ui.view">
+        <field name="name">itshn.payroll.process.form</field>
+        <field name="model">itshn.payroll.process</field>
+        <field name="arch" type="xml">
+            <form string="Proceso de Cálculo">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="process_type" readonly="0"/>
+                        <field name="active"/>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción -->
+    <record id="action_itshn_payroll_process" model="ir.actions.act_window">
+        <field name="name">Procesos de calculo para nomina</field>
+        <field name="res_model">itshn.payroll.process</field>
+        <field name="view_mode">list,form</field>
+        <!--<field name="domain">[('process_type', '=', 'base')]</field>
+        <field name="context">{'default_process_type': 'base'}</field> -->
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer proceso de cálculo de nómina.
+            </p>
+        </field>
+    </record>
+
+</odoo>

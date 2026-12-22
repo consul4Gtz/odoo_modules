@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data>
+        <!--Menus del
+        modulo-->
+
+        <!-- Menú Principal -->
+        <menuitem name="Ajustes Nómina" id="itshn_payroll_settings.menu_root"
+            web_icon="itshn_payroll_settings,static/description/icon.png" />
+
+        <!-- Menú nóminas-->
+        <menuitem name="Nóminas" id="itshn_payroll_settings.menu_payroll_type" sequence="10"
+            parent="itshn_payroll_settings.menu_root" />
+
+        <!-- Sub-Menú Tipos-->
+        <menuitem id="menu_payroll_types" name="Tipos"
+            parent="itshn_payroll_settings.menu_payroll_type"
+            action="action_payroll_type" />
+
+        <!--Menú
+        ingresos-->
+        <menuitem id="menu_incomes" name="Ingresos" parent="itshn_payroll_settings.menu_root" sequence="20" />
+
+        <!-- Subs Menús -->
+        <menuitem id="menu_income_incomes_incomes" name="Ingresos" parent="menu_incomes"
+            action="action_income" />
+
+        <!--Sub
+        menu de menu tipos de ingresos-->
+        <menuitem id="menu_income_types" name="Tipos" parent="menu_incomes"
+            action="action_income_types" />
+
+        <!--Menú
+        deducciones-->
+        <menuitem id="menu_deductions" name="Deducciones" parent="itshn_payroll_settings.menu_root" sequence="30" />
+
+        <!-- Subs Menús -->
+        <menuitem id="menu_deductions_deductions" name="Deducciones" parent="menu_deductions"
+            action="action_deduction" />
+
+        <!--sub
+        Menu item que tiene como parent al menu creado en la vista deductions -->
+        <menuitem id="menu_deductions_types" name="Tipos" parent="menu_deductions"
+            action="action_itshn_deduction_types" />
+
+        <!--Menu
+        Configuración-->
+        <menuitem id="menu_payroll_settings" name="Configuración" parent="itshn_payroll_settings.menu_root" sequence="40" />
+
+        <!--Submenus-->
+        <menuitem id="menu_settings_general" name="General" sequence="1" parent="menu_payroll_settings" action="payroll_settings_conf_action" />
+
+        <menuitem id="menu_settings_parameters" name="Parámetros"
+            parent="menu_payroll_settings" sequence="2" />
+
+        <menuitem id="menu_settings_param_isr" name="Parámetros ISR" sequence="10"
+            parent="menu_settings_parameters" action="action_itshn_payroll_isr" />
+
+        <menuitem id="menu_settings_param_ihss" name="Parámetros IHSS" sequence="20"
+            parent="menu_settings_parameters" action="action_itshn_param_ihss" />
+
+        <menuitem id="menu_settings_param_rap" name="Parámetros RAP" sequence="30"
+            parent="menu_settings_parameters" action="action_itshn_payroll_rap" />
+
+        <menuitem id="menu_settings_param_impuesto_vecinal" name="Parámetros IV" sequence="40"
+            parent="menu_settings_parameters"  action="action_itshn_ivparam"/>
+
+        <menuitem id="menu_settings_labor_journeys" name="Jornadas Laborales"
+            parent="menu_payroll_settings" sequence="3"/>
+        <menuitem id="menu_settings_labor_journeys_working_hours" sequence="10" name="Tipos de Jornada"
+            parent="menu_settings_labor_journeys" action="action_workday" />
+
+        <menuitem id="menu_itshn_work_schedule" sequence="20" name="Horarios de trabajo"
+            parent="menu_settings_labor_journeys" action="action_itshn_work_schedule" />
+
+        <menuitem id="menu_settings_holydays" name="Feriados" parent="menu_settings_labor_journeys"
+            action="action_payroll_holidays" sequence="30"/>
+
+    </data>
+
+
+</odoo>

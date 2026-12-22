@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="product_packaging.ProductPackagingPopup" owl="1">
+        <div class="popup">
+            <div class="popup-content">
+                <h2 t-esc="props.title"/>
+                <div class="body">
+                    <div style="margin-bottom: 30px">
+                        <label class='form-label' for="id_product_pricelist">Lista de Precio</label>
+                        <select class='form-select' t-att-value="selectedPricelistId" t-on-change="updatePrices">
+<!--                            <option value="">None</option>-->
+                            <option t-foreach="env.pos.product_pricelists" t-as="product_pricelist"
+                                    t-att-selected="product_pricelist.id === selectedPricelistId ? 'selected' : ''"
+                                    t-att-value="product_pricelist.id"
+                                    t-key="product_pricelist.id">
+                                <t t-esc="product_pricelist.name"/>
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="packaging-container" style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: flex-start;">
+                        <t t-if="product">
+                            <div class="packaging-item"
+                                 style="padding: 20px; border: 1px solid #ccc; border-radius: 8px; text-align: center; width: 150px; cursor: pointer;"
+                                 t-on-click="selectProduct">
+                                <span class="product-name" style="font-weight: bold; font-size: 16px;">
+                                    <t t-esc="product.display_name"/>
+                                </span>
+                                <br/>
+                                <span class="product-price" style="font-size: 14px; color: #666;">
+                                    Precio: <t t-esc="price_product"/>
+                                </span>
+                            </div>
+                        </t>
+
+                        <t t-foreach="filteredPackagings" t-as="product_packaging" t-key="product_packaging.id">
+                            <div class="packaging-item"
+                                 style="padding: 20px; border: 1px solid #ccc; border-radius: 8px; text-align: center; width: 150px; cursor: pointer;"
+                                 t-att-data-packaging-id="product_packaging.id" t-on-click="selectPackaging" t-att-disabled="!product_packaging.isSelectable">
+                                <span class="packaging-name" style="font-weight: bold; font-size: 16px;">
+                                    <t t-esc="product_packaging.name"/>
+                                </span>
+                                <br/>
+                                <span class="packaging-qty" style="font-size: 14px; color: #666;">
+                                    Cantidad: <t t-esc="product_packaging.qty"/>
+                                </span>
+                                <br/>
+                                <span class="packaging-price" style="font-size: 14px; color: #666;">
+                                    Precio: <t t-esc="product_packaging.price"/>
+                                </span>
+                            </div>
+                        </t>
+<!--                        <t t-esc="filteredPackagings"/>-->
+
+                    </div>
+                </div>
+
+                <div class="footer">
+                    <button class="btn btn-cancel" t-on-click="cancel">
+                        <t t-esc="props.cancelText"/>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    <menuitem id="menu_itshn_attendance_root" name="Asistencia HN" sequence="10" web_icon="itshn_payrollhn_attendance,static/description/icon.png"/>
+
+    <menuitem id="menu_itshn_dashboard" name="Tablero" parent="menu_itshn_attendance_root" action="action_itshn_attendance" sequence="1"/>
+    <!-- Menu Asistencias  -->
+    <menuitem id="menu_itshn_asistencia" name="Asistencia" parent="menu_itshn_attendance_root" sequence="2"/>
+        <!-- Sub Menus-->
+        <menuitem id="menu_itshn_asistencia_registros" name="Registro de Entradas"
+                  parent="menu_itshn_asistencia"
+                  action="action_itshn_attendance" sequence="10" />
+
+        <menuitem id="menu_itshn_abs_holidays" name="Ausencias / vacaciones"
+                  parent="menu_itshn_asistencia"
+                  action="action_itshn_attendance" sequence="20"/>
+
+        <menuitem id="menu_itshn_overtime" name="Horas extras"
+                  parent="menu_itshn_asistencia"
+                  action="action_itshn_attendance" sequence="30"/>
+    <!-- Menu Reportes -->
+     <menuitem id="menu_itshn_attendance_report" name="Reportes" parent="menu_itshn_attendance_root" sequence="3"/>
+     <!-- Sub Menus -->
+        <menuitem id="menu_itshn_attendance_report_registros" name="Consulta de asistencia"
+                  parent="menu_itshn_attendance_report"
+                  action="action_itshn_attendance" sequence="10"/>
+
+        <menuitem id="menu_itshn_attendance_report_ausencias" name="Consulta de ausencias"
+                  parent="menu_itshn_attendance_report"
+                  action="action_itshn_attendance" sequence="20"/>
+
+        <menuitem id="menu_itshn_attendance_report_horas_extras" name="Consulta horas extras"
+                  parent="menu_itshn_attendance_report"
+                  action="action_itshn_attendance" sequence="30"/>
+    </data>
+
+</odoo>

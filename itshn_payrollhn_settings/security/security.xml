@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="module_category_nomina_hn" model="ir.module.category">
+        <field name="name">Nómina HN</field>
+        <field name="sequence">30</field>
+    </record>
+    <!-- ===============================
+         Categoría de Seguridad: Nómina
+         =============================== -->
+         <record id="module_category_payroll_settings" model="ir.module.category">
+            <field name="name">Ajustes HN</field>
+            <field name="parent_id" ref="module_category_nomina_hn"/>
+            <field name="description">
+                Permisos del modulo de Ajustes HN.
+            </field>
+            <field name="sequence">10</field>
+        </record>
+
+    <!-- ===============================
+         Supervisor de ajustes hn de Nómina
+         =============================== -->
+    <record id="group_payroll_supervisor" model="res.groups">
+        <field name="name">Supervisor</field>
+        <field name="category_id" ref="module_category_payroll_settings"/>
+        <field name="comment">
+            Acceso de solo lectura a la nómina. Puede revisar, auditar y generar reportes.
+        </field>
+    </record>
+
+    <!-- ===============================
+         Administrador de ajustes
+         =============================== -->
+    <record id="group_payroll_admin" model="res.groups">
+        <field name="name">Administrador</field>
+        <field name="category_id" ref="module_category_payroll_settings"/>
+        <field name="comment">
+            Administración completa de los ajustes de nómina.
+        </field>
+        <!-- Hereda permisos del supervisor -->
+        <field name="implied_ids" eval="[(4, ref('group_payroll_supervisor'))]"/>
+    </record>
+
+</odoo>

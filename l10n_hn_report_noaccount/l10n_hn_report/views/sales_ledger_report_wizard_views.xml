@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- View sales_ledger.report.wizard form -->
+    <record id="view_sales_ledger_report_wizard_form" model="ir.ui.view">
+        <field name="name">view.sales_ledger.report.wizard.form</field>
+        <field name="model">sales_ledger.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generar libro de ventas">
+                <group>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                    <field name="company_id" options="{'no_create': True}" />
+                </group>
+                <footer>
+                    <button string="Generar reporte" type="object" name="action_generate_report" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action sales_ledger.report.wizard -->
+    <record id="action_sales_ledger_report_wizard" model="ir.actions.act_window">
+        <field name="name">Generar libro de ventas</field>
+        <field name="res_model">sales_ledger.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,23 @@
+{
+    'name': 'Reportes de Ventas y compras',
+    'version': '1.0',
+    'summary': 'Genera un reportes de ventas y compras',
+    'author': 'IT Solutions',
+    'category': 'Contabilidad',
+    'depends': ['account', 'sale', 'stock','branch'],
+    "data": [
+        "security/ir.model.access.csv",
+        "views/customer_sale_report_wizard.xml",
+        "views/customer_sale_report_views.xml",
+        "views/product_sale_report_wizard.xml",
+        "views/product_sale_report_views.xml",
+        "views/vendor_purchases_report_wizard.xml",
+        "views/vendor_purchases_report_views.xml",
+        "views/product_purchases_report_wizard.xml",
+        "views/product_purchases_report_views.xml",
+        "views/menuitems.xml",
+    ],
+    'installable': True,
+    'application': False,
+    'license': 'LGPL-3',
+}

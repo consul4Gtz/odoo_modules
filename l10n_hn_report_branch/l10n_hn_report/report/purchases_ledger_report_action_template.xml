@@ -1,0 +1,142 @@
+<odoo>
+    <template id="purchases_ledger_report_template">
+       <t t-set="company" t-value="env.company" />
+            <t t-call="web.basic_layout">
+                <div class="page">
+                    <!-- ENCABEZADO DEL REPORTE -->
+                    <div class="header">
+                        <div class="row" style="border-bottom: 2px solid black; display: flex; align-items: center; justify-content: space-between; text-align: center; width: 100%;">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <img t-if="company.logo" class="o_company_logo" t-att-src="image_data_uri(company.logo)" alt="Logo"/>
+                                <!--<div t-if="company.report_header" t-field="company.report_header" class="o_company_tagline mw-50 fw-bold">Company tagline</div>-->
+                                <div class="o_company_tagline mw-50 fw-bold"> <span style="font-size: 20px; font-weight: bold;color:black;">
+                                    <t t-esc="company.name"/>
+                                    </span> 
+                                   <br/>
+                                   <!-- titulo del reporte -->
+                                    <div class="text-center">                
+                                        <span class="text-center" style="font-size:17px;color:black;" >LIBRO DE COMPRAS </span>
+                                    </div>
+                                    <p style="font-size:16px;color:black;" class="text-center">
+                                        <strong>DESDE:</strong> <t t-esc="start_date" t-options="{'widget': 'date'}" />  <span style="color:white"> ------ </span>
+                                        <strong>HASTA:</strong> <t t-esc="end_date" t-options="{'widget': 'date'}" />
+                                    </p>
+                                </div>
+                                <div class="col-1"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- CUERPO DEL REPORTE -->
+                    <div>
+                            <!-- TABLA CON DATOS-->
+                            <table class="table table-condensed" style="width: 100%;font-size: 13px;border-collapse: collapse;">
+                                <thead>
+                                    <tr style="border-bottom: 2px solid black; background-color: #d3d3d3;font-weight: bold">
+                                        <th style="text-align: left; width: 150px;padding: 2px;">No. Documento</th>
+                                        <th style="text-align: center;padding: 2px;">Fecha</th>
+                                        <th style="text-align: center;padding: 2px;">Proveedor</th>
+                                        <th style="text-align: center;padding: 2px;">RTN</th>
+                                        <th style="text-align: right;padding: 2px;">Gravado 15</th>
+                                        <th style="text-align: right;padding: 2px;">Gravado 18</th>
+                                        <th style="text-align: right;padding: 2px;">Importación</th>
+                                        <th style="text-align: right;padding: 2px;">Exe importación</th>
+                                        <th style="text-align: right;padding: 2px;">Importe exe</th>
+                                        <th style="text-align: right;padding: 2px;">Importe exo</th>
+                                        <th style="text-align: right;padding: 2px;">ISV 15</th>
+                                        <th style="text-align: right;padding: 2px;">ISV 18</th>
+                                        <th style="text-align: right;padding: 2px;">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="total_gravado15" t-value="0.0"/>
+                                    <t t-set="total_gravado18" t-value="0.0"/>
+                                    <t t-set="total_importacion" t-value="0.0"/>
+                                    <t t-set="total_exento" t-value="0.0"/>
+                                    <t t-set="total_exonearad" t-value="0.0"/>
+                                    <t t-set="total_exeimp" t-value="0.0"/>
+                                    <t t-set="total_impuesto15" t-value="0.0"/>
+                                    <t t-set="total_impuesto18" t-value="0.0"/>
+                                    <t t-set="total_total" t-value="0.0"/>
+
+                                    <t t-if="purchases_data">
+                                        <t t-foreach="purchases_data" t-as="line">
+                                            <tr>
+                                            <!-- '{:,.2f}'.format(float(line['unit_cost_entry'] or 0.0)) -->
+                                                <td style="text-align: left; padding: 2px;width: 150px;"><t t-esc="line['factura'] if line['factura'] else ''"/></td>
+                                                <td style="text-align: center; padding: 2px;"><t t-esc="line['fecha']" t-options="{'widget': 'date'}"/></td>
+                                                <td style="text-align: left; padding: 2px;"><t t-esc="line['empresa'] if line['empresa'] else ''"/></td>
+                                                <td style="text-align: center; padding: 2px;"><t t-esc="line['rtn'] if line['rtn'] else ''"/></td>
+                                                <td style="text-align: right; padding: 2px;"><t t-esc="'{:,.2f}'.format(float(line['gravado15'])) if line['gravado15'] else '0.00'"/>
+                                                    <t t-set="total_gravado15" t-value="total_gravado15 + float(line['gravado15'] or 0.0)"/>
+                                                </td>
+                                                <td style="text-align: right; padding: 2px;"><t t-esc="'{:,.2f}'.format(float(line['gravado18'])) if line['gravado18'] else '0.00'"/>
+                                                    <t t-set="total_gravado18" t-value="total_gravado18 + float(line['gravado18'] or 0.0)"/>
+                                                </td>
+                                                <td style="text-align: right; padding: 2px;"><t t-esc="'{:,.2f}'.format(float(line['isvimp'])) if line['isvimp'] else '0.00'"/>
+                                                    <t t-set="total_importacion" t-value="total_importacion + float(line['isvimp'] or 0.0)"/>
+                                                </td>
+                                                <td style="text-align: right; padding: 2px;"><t t-esc="'{:,.2f}'.format(float(line['exeimp'])) if line['exeimp'] else '0.00'"/>
+                                                    <t t-set="total_exeimp" t-value="total_exeimp + float(line['exeimp'] or 0.0)"/>
+                                                </td>
+                                                <td style="text-align: right; padding: 2px;"><t t-esc="'{:,.2f}'.format(float(line['exento'])) if line['exento'] else '0.00'"/>
+                                                    <t t-set="total_exento" t-value="total_exento + float(line['exento'] or 0.0)"/>
+                                                </td>
+                                                
+                                                <td style="text-align: right; padding: 2px;"><t t-esc="'{:,.2f}'.format(float(line['exonerado'])) if line['exonerado'] else '0.00'"/>
+                                                    <t t-set="total_exonearad" t-value="total_exonearad + float(line['exonerado'] or 0.0)"/>
+                                                </td>
+                                                
+                                                <td style="text-align: right; padding: 2px;"><t t-esc="'{:,.2f}'.format(float(line['impuesto15'])) if line['impuesto15'] else '0.00'"/>
+                                                    <t t-set="total_impuesto15" t-value="total_impuesto15 + float(line['impuesto15'] or 0.0)"/> 
+                                                </td>
+                                                <td style="text-align: right; padding: 2px;"><t t-esc="'{:,.2f}'.format(float(line['impuesto18'])) if line['impuesto18'] else '0.00'"/>
+                                                    <t t-set="total_impuesto18" t-value="total_impuesto18 + float(line['impuesto18'] or 0.0)"/>
+                                                </td>
+                                                <td style="text-align: right; padding: 2px;"><t t-esc="'{:,.2f}'.format(float(line['total'])) if line['total'] else '0.00'"/>
+                                                    <t t-set="total_total" t-value="total_total + float(line['total'] or 0.0)"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        <!-- Fila para los totales -->
+                                            <tr style="font-weight: bold; background-color: #f0f0f0;">
+                                                <td colspan="4" style="text-align: left; padding: 2px;">Total</td>
+                                                <td style="text-align: right; padding: 2px;"><t t-esc="'{:,.2f}'.format(total_gravado15)"/></td>
+                                                <td style="text-align: right; padding: 2px;"><t t-esc="'{:,.2f}'.format(total_gravado18)"/></td>
+                                                <td style="text-align: right; padding: 2px;"><t t-esc="'{:,.2f}'.format(total_importacion)"/></td>             
+                                                <td style="text-align: right; padding: 2px;"><t t-esc="'{:,.2f}'.format(total_exeimp)"/></td>
+                                                
+                                                <td style="text-align: right; padding: 2px;"><t t-esc="'{:,.2f}'.format(total_exento)"/></td>
+                                                <td style="text-align: right; padding: 2px;"><t t-esc="'{:,.2f}'.format(total_exonearad)"/></td>
+                                                
+                                                <td style="text-align: right; padding: 2px;"><t t-esc="'{:,.2f}'.format(total_impuesto15)"/></td>
+                                                <td style="text-align: right; padding: 2px;"><t t-esc="'{:,.2f}'.format(total_impuesto18)"/></td>
+                                                <td style="text-align: right; padding: 2px;"><t t-esc="'{:,.2f}'.format(total_total)"/></td>
+                                            </tr>
+                       
+                                    </t>
+
+                                    <t t-else="">
+                                        <tr>
+                                            <td colspan="12" style="text-align: center; font-size: 14px; font-weight: bold; color: red; padding: 10px;">
+                                                No hay registros para el período seleccionado.
+                                            </td>
+                                        </tr>
+                                    </t>      
+                                </tbody>
+                         </table>
+                    </div>
+                </div>
+            </t>
+            
+    </template>
+    
+    <record id="action_purchases_ledger_report_pdf" model="ir.actions.report">
+        <field name="name">Libro de compras</field>
+        <field name="model">report.l10n_hn_report.purchases_ledger_report_template</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_hn_report.purchases_ledger_report_template</field>
+        <field name="report_file">l10n_hn_report.purchases_ledger_report_template</field>
+        <field name="print_report_name">'Libro de compras - %s - %s' % (object.start_date,object.end_date )</field>
+        <field name="paperformat_id" ref="paperformat_inventory_report" />
+    </record>
+</odoo>

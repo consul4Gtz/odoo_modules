@@ -1,0 +1,14 @@
+<odoo>
+    <record id="action_supplier_balance_report_template" model="ir.actions.report">
+        <field name="name">Estado de cuenta de proveedor</field>
+        <field name="model">res.partner</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">itshn_customer_balance_statement.supplier_balance_report_template</field>
+        
+    <field name="report_file">itshn_customer_balance_statement.supplier_balance_report_template</field>
+    <field name="binding_model_id" ref="base.model_res_partner" />
+    <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_letter_custom" />
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_no_one')])]"/>
+    </record>
+</odoo>

@@ -1,0 +1,134 @@
+<odoo>
+    <template id="inventory_report_template">
+       <t t-set="company" t-value="env.company" />
+            <t t-call="web.basic_layout">
+                <div class="page">
+                    <!-- ENCABEZADO DEL REPORTE -->
+                    <div class="header">
+                        <div class="row" style="border-bottom: 2px solid black; display: flex; align-items: center; justify-content: space-between; text-align: center; width: 100%;">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <img t-if="company.logo" class="o_company_logo" t-att-src="image_data_uri(company.logo)" alt="Logo"/>
+                                <!--<div t-if="company.report_header" t-field="company.report_header" class="o_company_tagline mw-50 fw-bold">Company tagline</div>-->
+                                <div class="o_company_tagline mw-50 fw-bold"> <span style="font-size: 20px; font-weight: bold;color:black;">
+                                    <t t-esc="company.name"/>
+                                    </span> 
+                                   <br/>
+                                   <!-- titulo del reporte -->
+                                    <div class="text-center">                
+                                        <span class="text-center" style="font-size:17px;color:black;" >REPORTE DE INVENTARIOS</span>
+                                    </div>
+                                    <p style="font-size:16px;color:black;" class="text-center">
+                                        <strong>DESDE:</strong> <t t-esc="start_date" t-options="{'widget': 'date'}" />  <span style="color:white"> ------ </span>
+                                        <strong>HASTA:</strong> <t t-esc="end_date" t-options="{'widget': 'date'}" />
+                                    </p>
+                                </div>
+                                <div class="col-1"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- CUERPO DEL REPORTE -->
+                    <div class="body">
+                            <!-- TABLA DE INVENTARIO INICIAL -->
+                            <table class="table table-condensed" style="width: 100%;font-size: 12px;border-collapse: collapse;">
+                                <thead>
+                                    <tr style="border-bottom: 1px solid black;background-color: #d3d3d3;">
+                                        <th style="text-align: left;padding: 2px;"></th>
+                                        <th style="text-align: center;padding: 2px;" colspan="3" >Inventario Inicial</th>
+                                        <th style="text-align: center;padding: 2px;" colspan="3">Entradas</th>
+                                        <th style="text-align: center;padding: 2px;" colspan="3" >Salidas</th>
+                                        <th style="text-align: center;padding: 2px;" colspan="3" >Saldo</th>
+                                    </tr>
+                                    <tr style="border-bottom: 2px solid black; background-color: #d3d3d3; ">
+                                        <th style="text-align: left; width: 320px;padding: 2px;">Producto</th>
+                                        <th style="text-align: center;padding: 2px;">Cantidad</th>
+                                        <th style="text-align: center;padding: 2px;">Valor Und.</th>
+                                        <th style="text-align: center;padding: 2px;">Valor Total</th>
+                                        <th style="text-align: center;padding: 2px;">Cantidad</th>
+                                        <th style="text-align: center;padding: 2px;">Valor Und.</th>
+                                        <th style="text-align: center;padding: 2px;">Valor Total</th>
+                                        <th style="text-align: center;padding: 2px;">Cantidad</th>
+                                        <th style="text-align: center;padding: 2px;">Valor Und.</th>
+                                        <th style="text-align: center;padding: 2px;">Valor Total</th>
+                                        <th style="text-align: center;padding: 2px;">Cantidad</th>
+                                        <th style="text-align: center;padding: 2px;">Valor Und.</th>
+                                        <th style="text-align: center;padding: 2px;">Valor Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="total_products" t-value="0"/>
+                                    <t t-set="total_initial_cost" t-value="0.0"/>
+                                    <t t-set="total_entries_cost" t-value="0.0"/>
+                                    <t t-set="total_exits_cost" t-value="0.0"/>
+                                    <t t-set="total_final_cost" t-value="0.0"/>
+                                    <t t-foreach="inventory_data" t-as="line">
+                                        <tr>
+                                             <t t-set="total_products" t-value="total_products + 1"/>
+                                            <t t-set="total_initial_cost" t-value="total_initial_cost + (line['total_cost_initial'] or 0.0)"/>
+                                            <t t-set="total_exits_cost" t-value="total_exits_cost + (line['exits_total_value'] or 0.0)"/>
+                                            <t t-set="total_entries_cost" t-value="total_entries_cost + (line['entries_total_value'] or 0.0)"/>
+                                            <t t-set="total_final_cost" t-value="total_final_cost + (line['final_total_value'] or 0.0)"/>
+                                        
+
+                                            <td style="text-align: left; width: 320px;padding: 2px; "><t t-esc="line['product_name']"/></td>
+                                            <td style="text-align: right;padding: 2px;"><t t-esc="line['quantity_initial']"/></td>
+                                            <td style="text-align: right;padding: 2px;"> 
+                                                <t t-esc="'{:,.2f}'.format(float(line['unit_cost_initial'] or 0.0))"/>
+                                            </td>
+                                            <td style="text-align: right;padding: 2px;"> 
+                                                <t t-esc="'{:,.2f}'.format(float(line['total_cost_initial'] or 0.0))"/>
+                                            </td>
+
+                                            <td style="text-align: right;padding: 2px;"><t t-esc="line['entries_qty']"/></td>
+                                            <td style="text-align: right;padding: 2px;"> 
+                                                <t t-esc="'{:,.2f}'.format(float(line['unit_cost_entry'] or 0.0))"/>
+                                            </td>
+                                            <td style="text-align: right;padding: 2px;"> 
+                                                <t t-esc="'{:,.2f}'.format(float(line['entries_total_value'] or 0.0))"/>
+                                            </td>
+
+                                            <td style="text-align: right;padding: 2px;"><t t-esc="line['exits_qty']"/></td>
+                                            <td style="text-align: right;padding: 2px;"> 
+                                                <t t-esc="'{:,.2f}'.format(float(line['unit_cost_exit'] or 0.0))"/>
+                                            </td>
+                                             <td style="text-align: right;padding: 2px;"> 
+                                                <t t-esc="'{:,.2f}'.format(float(line['exits_total_value'] or 0.0))"/>
+                                            </td>
+
+                                            <td style="text-align: right;padding: 2px;"><t t-esc="line['final_qty']"/></td>
+                                            <td style="text-align: right;padding: 2px;"> 
+                                                <t t-esc="'{:,.2f}'.format(float(line['unit_cost_final'] or 0.0))"/>
+                                            </td>
+                                            <td style="text-align: right;padding: 2px;"> 
+                                                <t t-esc="'{:,.2f}'.format(float(line['final_total_value'] or 0.0))"/>
+                                            </td>
+
+                                        </tr>
+                                    </t>
+                                        <!-- fila para los totales  -->
+                                        <tr style="border-top: 2px solid black; background-color: #d3d3d3; ">
+                                            <td style="text-align: left; width: 320px;padding: 2px; "><strong>Total artículos:      <t t-esc="total_products"/> </strong></td>
+                                            <td style="text-align: right;padding: 2px;border-right: 1px solid #d3d3d3;" colspan="2"><strong> Valor total inicial:</strong></td>
+                                            <td style="text-align: right;padding: 2px;"><strong><t t-esc="'{:,.2f}'.format(float(total_initial_cost))"/></strong></td>
+                                            <td style="text-align: right;padding: 2px;border-right: 1px solid #d3d3d3;" colspan="2"><strong> Valor total entradas:</strong></td>
+                                            <td style="text-align: right;padding: 2px;"><strong><t t-esc="'{:,.2f}'.format(float(total_entries_cost))"/></strong></td>
+                                            <td style="text-align: right;padding: 2px;border-right: 1px solid #d3d3d3;" colspan="2"><strong> Valor total salidas:</strong></td>
+                                            <td style="text-align: right;padding: 2px;"><strong><t t-esc="'{:,.2f}'.format(float(total_exits_cost))"/></strong></td>
+                                            <td style="text-align: right;padding: 2px;border-right: 1px solid #d3d3d3;" colspan="2"><strong> Valor total: </strong></td>
+                                            <td style="text-align: right;padding: 2px;"><strong><t t-esc="'{:,.2f}'.format(float(total_final_cost))"/></strong></td>
+                                        </tr>
+                                </tbody>
+                            </table>
+                    </div>
+                </div>
+            </t>
+    </template>
+    
+    <record id="action_report_inventory_pdf" model="ir.actions.report">
+        <field name="name">Reporte de inventarios</field>
+        <field name="model">report.l10n_hn_report.inventory_report_template</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_hn_report.inventory_report_template</field>
+        <field name="print_report_name">'Reporte de Inventarios - %s - %s' % (object.start_date,object.end_date )</field>
+        <field name="paperformat_id" ref="paperformat_inventory_report" />
+    </record>
+</odoo>

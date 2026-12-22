@@ -1,0 +1,59 @@
+<odoo>
+    <data>
+        <record id="view_deduction_form" model="ir.ui.view">
+            <field name="name">itshn.deduction.form</field>
+            <field name="model">itshn.deduction</field>
+            <field name="arch" type="xml">
+                <form string="Deducciones">
+                    <sheet>
+                        <group>
+                            <field name="id"/>
+                            <field name="name"/>
+                            <field name="process_id"/>
+                            <field name="deducible_isr"/>
+                            <field name="active" widget="boolean_toggle" />
+                        </group>
+                        <notebook>
+                            <page string="Nóminas">
+                                <field name="payroll_types" >
+                                    <list editable="bottom">
+                                        <field name="id"  width='20'/>
+                                        <field name="name"/>
+                                        <field name="frecuencia_mensual" width='100'/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_deduction_tree" model="ir.ui.view">
+            <field name="name">itshn.deduction.tree</field>
+            <field name="model">itshn.deduction</field>
+            <field name="arch" type="xml">
+                <list string="Deducciones">
+                    <field name="name"/>
+                    <field name="process_id"/>
+                    <field name="deducible_isr"/>
+                    <field name="payroll_types"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_deduction" model="ir.actions.act_window">
+            <field name="name">Deducciones</field>
+            <field name="res_model">itshn.deduction</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Registra las deducciones.
+                </p>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

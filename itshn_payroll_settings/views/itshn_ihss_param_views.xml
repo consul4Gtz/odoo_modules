@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View itshn.payroll.ihss View Tree -->
+    <record id="view_itshn_payroll_ihss_tree" model="ir.ui.view">
+        <field name="name">view.itshn.payroll.ihss.tree</field>
+        <field name="model">itshn.payroll.ihss</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="id_ihss" />
+                <field name="periodo" />
+                <field name="salario_minimo_IVM" />
+                <field name="salario_minimo_EM" />
+                <field name="estado" widget="boolean_toggle" />
+                <field name="currency_id" invisible="0" />
+            </list>
+        </field>
+    </record>
+
+    <!-- View itshn.payroll.ihss form -->
+    <record id="view_itshn_payroll_ihss_form" model="ir.ui.view">
+        <field name="name">view.itshn.payroll.ihss.form</field>
+        <field name="model">itshn.payroll.ihss</field>
+        <field name="arch" type="xml">
+            <form string="Parámetros IHSS">
+                <header>
+                    <h1><field name="id_ihss" readonly="1"/></h1>
+                </header>
+                <group>
+                    <field name="periodo" />
+                    <field name="salario_minimo_IVM" />
+                    <field name="salario_minimo_EM" />
+                    <field name="estado" widget="boolean_toggle" />
+                    <field name="currency_id" invisible="1" />
+                </group>
+                <notebook>
+                    <page string="Tabla IHSS">
+                        <field name="tabla_ihss_ids">
+                            <list string="Tabla Progresiva">
+                                <field name="sequence" string="ID" />
+                                <field name="concepto" />
+                                <field name="porcentaje_empleado" />
+                                <field name="porcentaje_patrono" />
+                            </list>
+                            <form>
+                                <group>
+                                    <field name="concepto" />
+                                    <field name="porcentaje_empleado" />
+                                    <field name="porcentaje_patrono" />
+                                </group>
+                            </form>
+                        </field>
+                    </page>
+                </notebook>
+            </form>
+
+        </field>
+    </record>
+
+    <!-- Action itshn.payroll.ihss -->
+    <record id="action_itshn_param_ihss" model="ir.actions.act_window">
+        <field name="name">Párametros IHSS</field>
+        <field name="res_model">itshn.payroll.ihss</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Parametros IHSS
+            </p>
+        </field>
+    </record>
+
+</odoo>

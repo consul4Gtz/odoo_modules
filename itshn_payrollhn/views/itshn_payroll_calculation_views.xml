@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View itshn.payroll.calculation View List -->
+    <record id="view_itshn_payroll_calculation_list" model="ir.ui.view">
+        <field name="name">view.itshn.payroll.calculation.list</field>
+        <field name="model">itshn.payroll.calculation</field>
+        <field name="arch" type="xml">
+            <list create="false">
+                <field name="id"/>
+                <field name="period_id"/>
+                <field name="structure_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="contract_count"/>
+                <field name="income_total"/>
+                <field name="deduction_total"/>
+                <field name="net_total"/>
+                <field name="provision_total"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- View itshn.payroll.calculation form -->
+    <record id="view_itshn_payroll_calculation_form" model="ir.ui.view">
+        <field name="name">view.itshn.payroll.calculation.form</field>
+        <field name="model">itshn.payroll.calculation</field>
+        <field name="arch" type="xml">
+            <form string="Cálculo de Planilla" create="false"> 
+                <header>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                    </header>
+                <sheet>
+                    <group>
+                        <field name="period_id"/>
+                        <field name="structure_id"/>
+                        <field name="date_start"/>
+                        <field name="date_end"/>
+                    </group>
+                    <group string="Totales" col="4">
+                        <field name="contract_count"/>
+                        <field name="income_total"/>
+                        <field name="deduction_total"/>
+                        <field name="provision_total"/>
+                        <field name="net_total"/>
+                    </group>
+                    <notebook>
+                        <page string="Detalle de Planilla">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="employee_id"/>
+                                    <field name="days"/>
+                                    <field name="income" sum="total"/>
+                                    <field name="deduction" sum="deduction"/>
+                                    <field name="provision" sum="provision"/>
+                                    <field name="net_total" sum="net_total"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- View itshn.payroll.calculation search -->
+    <record id="view_itshn_payroll_calculation_search" model="ir.ui.view">
+        <field name="name">view.itshn.payroll.calculation.search</field>
+        <field name="model">itshn.payroll.calculation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="period_id"/>
+                <field name="structure_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="state"/>
+                <filter name="state_filter" string="Estado" domain="[('state', 'in', ['draft', 'done'])]"/>
+            </search>
+        </field>
+    </record>
+
+     <!-- ACCIÓN -->
+    <record id="action_itshn_payroll_calculation" model="ir.actions.act_window">
+        <field name="name">Cálculo de Nómina</field>
+        <field name="res_model">itshn.payroll.calculation</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Se mostrará aquí el cálculo de la nómina.
+            </p>
+        </field>
+    </record>
+
+
+</odoo>

@@ -1,0 +1,11 @@
+<odoo noupdate="1">
+
+    <record id="process_ihss" model="itshn.payroll.process">
+    <field name="name">IHSS Empleado</field>
+    <field name="code">ihss</field>
+    <field name="process_type">deduction</field>
+    <field name="description">Calculo IHSS segun tabla vigente</field>
+    <field name="active">True</field>
+</record>
+
+</odoo>

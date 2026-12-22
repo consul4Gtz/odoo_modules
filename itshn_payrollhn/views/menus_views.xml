@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data>
+
+    <record id="action_itshn_employee_tree_form" model="ir.actions.act_window">
+        <field name="name">Empleados</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="action_payroll_hn_dashboard" model="ir.actions.client">
+        <field name="name">Tablero</field>
+        <field name="tag">owl_payroll_dashboard_tag</field>
+    </record>
+
+    <menuitem id="menu_itshn_payroll_root" name="Nómina HN" sequence="10" web_icon="itshn_payrollhn,static/description/icon.png" groups="itshn_payrollhn.group_payrollhn_admin,itshn_payrollhn.group_payrollhn_supervisor" />
+        <!-- Menú con js -->
+         <menuitem id="menu_payroll_dashboard_js"
+          name="Tablero"
+          parent="menu_itshn_payroll_root"
+          action="action_payroll_hn_dashboard"
+          groups="itshn_payrollhn.group_payrollhn_admin,itshn_payrollhn.group_payrollhn_supervisor"
+          sequence="1"/>
+
+        <menuitem id="menu_itshn_empleados" name="Empleados" parent="menu_itshn_payroll_root" sequence="2" groups="group_payrollhn_admin,group_payrollhn_supervisor"/>
+            <menuitem id="menu_itshn_empleados_sub" name="Empleados" parent="menu_itshn_empleados" action="action_itshn_employee_tree_form" groups="group_payrollhn_admin,group_payrollhn_supervisor" />
+            <menuitem id="menu_itshn_contratos" name="Contratos" parent="menu_itshn_empleados" action="action_itshn_contract"/>
+
+        <!-- Menú Operaciones -->
+        <menuitem id="menu_itshn_operaciones" name="Operaciones"
+                  parent="menu_itshn_payroll_root" sequence="3"/>
+            <menuitem id="menu_itshn_operaciones_ingresos" name="Ingresos"
+                      parent="menu_itshn_operaciones" action="action_itshn_payroll_income"/>
+            <menuitem id="menu_itshn_operaciones_deducciones" name="Deducciones"
+                      parent="menu_itshn_operaciones" action="action_itshn_payroll_deduction"/>
+            <menuitem id="menu_itshn_operaciones_acciones" name="Acciones de Personal"
+                      parent="menu_itshn_operaciones" action="action_itshn_contract"/>
+
+        <!-- Menú Nómina -->
+        <menuitem id="menu_itshn_nomina" name="Nómina"
+                  parent="menu_itshn_payroll_root" sequence="4"/>
+            <menuitem id="menu_itshn_nominas" name="Nóminas"
+                      parent="menu_itshn_nomina" action="action_payroll_payment_period" />
+            <menuitem id="menu_itshn_recibos" name="Recibos"
+                      parent="menu_itshn_nomina" action="action_itshn_payslip" />
+            <menuitem id="menu_itshn_lote_banco" name="Lote de banco"
+                      parent="menu_itshn_nomina" action="action_itshn_payroll_calculation" />
+            <menuitem id="menu_itshn_envio_boleta" name="Envío de boleta de pago"
+                      parent="menu_itshn_nomina" action="action_itshn_contract" />
+
+         <!-- Menú Liquidaciones -->
+        <menuitem id="menu_itshn_liquidaciones" name="Liquidaciones"
+                  parent="menu_itshn_payroll_root" sequence="5"/>
+            <menuitem id="menu_itshn_liquidacion" name="Liquidación"
+                      parent="menu_itshn_liquidaciones" action="action_itshn_contract" />
+
+        <!-- Menú Reportes -->
+        <menuitem id="menu_itshn_reportes" name="Reportes"
+                  parent="menu_itshn_payroll_root" sequence="6" action="action_itshn_contract" />             
+    </data>
+
+</odoo>

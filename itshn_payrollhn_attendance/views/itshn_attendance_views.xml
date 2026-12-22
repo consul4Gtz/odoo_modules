@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View itshn.attendance View List -->
+    <record id="view_itshn_attendance_list" model="ir.ui.view">
+        <field name="name">view.itshn.attendance.list</field>
+        <field name="model">itshn.attendance</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="date"/>
+                <field name="employee_id"/>
+                <field name="check_in"/>
+                <field name="check_out"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- View itshn.attendance form -->
+    <record id="view_itshn_attendance_form" model="ir.ui.view">
+        <field name="name">view.itshn.attendance.form</field>
+        <field name="model">itshn.attendance</field>
+        <field name="arch" type="xml">
+            <form string="Registro de Asistencia">
+                <sheet>
+                    <group>
+                        <field name="employee_id"/>
+                        <field name="check_in"/>
+                        <field name="check_out"/>
+                        <field name="notes"/>
+                    </group>
+
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- View itshn.attendance search -->
+    <record id="view_itshn_attendance_search" model="ir.ui.view">
+        <field name="name">view.itshn.attendance.search</field>
+        <field name="model">itshn.attendance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                        <field name="check_in"/>
+                        <field name="check_out"/>
+                        <field name="notes"/>
+                <group expand="1" string="Group By">
+                    <filter string="Empleado" name="employee_id" domain="[]" context="{'group_by':'employee_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action itshn.attendance -->
+    <record id="action_itshn_attendance" model="ir.actions.act_window">
+        <field name="name">Asistencia</field>
+        <field name="res_model">itshn.attendance</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea y administra los registros de asistencia de los empleados.
+            </p>
+        </field>
+    </record>
+
+</odoo>

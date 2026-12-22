@@ -1,0 +1,21 @@
+<odoo>
+    <data>
+        <record id="paperformat_letter_custom" model="report.paperformat">
+            <field name="name">Letter Custom Paper Format</field>
+            <field name="default" eval="False"/>
+            <field name="format">custom</field>
+            <!-- Ancho en mm para tamaño carta (216 mm) -->
+            <field name="page_width">216</field>
+            <!-- Altura en mm para tamaño carta (279 mm) -->
+            <field name="page_height">279</field>
+            <field name="dpi">90</field>
+            <field name="margin_top">40</field>
+            <field name="margin_bottom">10</field>
+            <field name="margin_left">7</field>
+            <field name="margin_right">7</field>
+            <field name="header_line" eval="False"/>
+            <field name="orientation">Portrait</field>
+            <!-- Asocia este formato de papel con el reporte en tamaño carta -->
+        </record>
+    </data>
+</odoo>

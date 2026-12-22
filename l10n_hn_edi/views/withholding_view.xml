@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="withholding_form_view">
+        <field name="name">account.withholding.form</field>
+        <field name="model">account.withholding</field>
+        <field name="arch" type="xml">
+            <form string="Withholding">
+                <header>
+                    <button name="action_post" string="Publicar" class="oe_highlight"
+                            type="object" groups="account.group_account_invoice"
+                            invisible="state != 'draft'"/>
+                    <button name="action_cancel" string="Cancelar" class="oe_highlight"
+                            type="object" groups="l10n_hn_edi.group_cancel_wtax"
+                            invisible="state != 'posted'"
+                            confirm="Withholding payments will be removed from related invoices"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group id="header_left_group">
+                            <field name="partner_id" widget="res_partner_many2one" readonly="state != 'draft'"/>
+                            <field name="ref"/>
+                            <field name="tax_id"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group id="header_right_group">
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="account_date" readonly="state != 'draft'"/>
+                            <field name="journal_id" readonly="state != 'draft'"/>
+                            <field name="currency_id" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page id="invoice_tab" string="Invoices">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="invoice_id" domain="[('move_type', '=', 'in_invoice'), ('payment_state', '!=', 'paid'), ('state', '=', 'posted'), ('currency_id', '=', parent.currency_id), ('partner_id', '=', parent.partner_id)]"/>
+                                   <field name="partner_id" column_invisible="1"/> 
+                                    <field name="base_amount"/>
+                                    <field name="wtax_id"/>
+                                    <!-- <field name="account_id" domain="[('company_id', '=', parent.company_id)]"/> -->
+                                    <field name="account_id" />
+                                    <field name="wtax_rate"/>
+                                    <field name="move_id" column_invisible="1"/>
+                                    <field name="wtax_amount" force_save="1"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field name="invoice_id" domain="[('move_type', '=', 'in_invoice'), ('payment_state', '!=', 'paid'), ('state', '=', 'posted'), ('currency_id', '=', parent.currency_id), ('partner_id', '=', parent.partner_id)]"/>
+                                            <field name="base_amount"/>
+                                            <field name="wtax_id"/>
+                                            <field name="partner_id" invisible="1"/>
+                                            <field name="company_id"/>
+                                        </group>
+                                        <group>
+                                            <!--domain="[('company_id', '=', parent.company_id)]" -->
+                                             <field name="account_id"/> 
+                                            <field name="wtax_rate"/>
+                                            <field name="wtax_amount" force_save="1"/>
+                                            <field name="move_id"/>
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="wtax_tamount" class="oe_subtotal_footer_separator"/>
+                            </group>
+                            <field name="wtax_widget" widget="whtax"/>
+                            <field name="narration" placeholder="Add an internal note..." nolabel="1" height="50"/>
+                        </page>
+                        <page id="account_moves" string="Account Moves">
+                            <field name="move_ids"/>
+                        </page>
+                        <page id="sequence_data" string="Fiscal Data">
+                            <group>
+                                <field name="l10n_hn_edi_cai_id" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                 </sheet>
+                <!-- los siguiente no es usado en odoo 18 <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div> -->
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="withholding_search_view">
+        <field name="name">account.withholding.search</field>
+        <field name="model">account.withholding</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id" operator="child_of"/>
+                <field name="line_ids" string="Factura" filter_domain="[('line_ids.invoice_id', 'ilike', self)]"/>
+                <separator/>
+                <!-- <filter name="draft" string="Borrador" domain="[('parent_state','=','draft')]"/> -->
+                <!-- <filter name="posted" string="Publicado" domain="[('parent_state', '=', 'posted')]"/> -->
+                <!-- <filter name="cancel" string="Cancelado" domain="[('parent_state', '=', 'cancel')]"/> -->
+                <group expand="0" string="Group By">
+                    <filter name="partner" string="Proveedor" context="{'group_by':'partner_id'}"/>
+                    <separator/>
+                    <filter string="Fecha contable" name="accountdate" context="{'group_by': 'account_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="withholding_tree_view">
+        <field name="name">account.withholding.tree</field>
+        <field name="model">account.withholding</field>
+        <field name="arch" type="xml">
+            <list string="Retenciones">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="ref"/>
+                <field name="date"/>
+                <field name="account_date"/>
+                <field name="currency_id"/>
+                <field name="company_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="withholding_act_window">
+        <field name="name">Retenciones</field>
+        <field name="res_model">account.withholding</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem id="withholding_menu_config_type"
+            name="Retenciones"
+            parent="account.menu_finance_payables"
+            action="withholding_act_window"
+            sequence="25"/>
+
+</odoo>

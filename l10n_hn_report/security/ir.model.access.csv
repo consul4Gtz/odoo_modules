@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_account_sar_vat_line,access_account_hn_sar,model_account_report_sar,account.group_account_user,1,0,0,0
+access_purchases_ledger_report_wizard_manager,purchases_ledger_report_wizard_manager,model_purchases_ledger_report_wizard,,1,1,1,1
+access_sales_ledger_report_wizard_manager,sales_ledger_report_wizard_manager,model_sales_ledger_report_wizard,,1,1,1,1
+access_inventory_report_wizard_manager,inventory_report_wizard_manager,model_inventory_report_wizard,,1,1,1,1

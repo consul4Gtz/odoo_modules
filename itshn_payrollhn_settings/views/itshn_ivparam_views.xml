@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View itshn.ivparam View Tree -->
+    <record id="view_itshn_ivparam_tree" model="ir.ui.view">
+        <field name="name">view.itshn.ivparam.tree</field>
+        <field name="model">itshn.ivparam</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="id_iv" width="25"/>
+                <field name="periodo"/>
+                <field name="solvencia" />
+                <field name="estado" widget="boolean_toggle" />
+                <field name="currency_id" invisible="1" />
+                <field name="iv_lines"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- View itshn.ivparam form -->
+     <!-- View itshn.ivparam.form -->
+     <record id="view_itshn_ivparam_form" model="ir.ui.view">
+        <field name="name">view.itshn.ivparam.form</field>
+        <field name="model">itshn.ivparam</field>
+        <field name="arch" type="xml">
+            <form string="Parámetros Iv">
+                <header>
+                    <h1><field name="id_iv" readonly="1"/></h1>
+                </header>
+                <group>
+                    <group>
+                        <field name="periodo" placeholder="YYYY"/>
+                        <field name="solvencia"/>
+                        <field name="estado" widget="boolean_toggle"/>
+                    </group>
+                </group>
+                <notebook>
+                    <page string="Tabla Progresiva IV">
+                        <field name="iv_lines">
+                            <list string="Tabla Progresiva">
+                                <field name="sequence" string="ID"/>
+                                <field name="minimo"/>
+                                <field name="maximo"/>
+                                <field name="residuo"/>
+                                <field name="divisor"/>
+                                <field name="multiplicador"/>
+                            </list>
+                            <form>
+                                <group>
+                                    <field name="minimo"/>
+                                    <field name="maximo"/>
+                                    <field name="residuo"/>
+                                    <field name="divisor"/>
+                                    <field name="multiplicador"/>
+                                </group>
+                            </form>
+                        </field>
+                    </page>
+                </notebook>
+            </form>
+        </field>
+    </record>
+    <!-- View itshn.ivparam search -->
+    <!-- <record id="view_itshn_ivparam_search" model="ir.ui.view">
+        <field name="name">view.itshn.ivparam.search</field>
+        <field name="model">itshn.ivparam</field>
+        <field name="arch" type="xml">
+            <search>
+                <group expand="1" string="Group By">
+                    <filter string="Name" name="name" domain="[]" context="{'group_by':'name'}"/>
+                </group>
+            </search>
+        </field>
+    </record> -->
+
+    <!-- Action itshn.ivparam -->
+    <record id="action_itshn_ivparam" model="ir.actions.act_window">
+        <field name="name">Impuesto Vecinal</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">itshn.ivparam</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Agrega un nuevo impuesto vecinal
+            </p>
+        </field>
+    </record>
+
+</odoo>

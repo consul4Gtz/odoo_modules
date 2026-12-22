@@ -1,0 +1,13 @@
+<odoo>
+    <record id="view_partner_form_inherit_state_account" model="ir.ui.view">
+        <field name="name">res.partner.form.state.account.button</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@class='oe_button_box']/button[1]" position="before">
+                <button name="print_customer_balance_statement" string="Estado de cuenta de cliente" type="object" class="oe_stat_button" icon="fa-file-text" />
+                <button name="print_supplier_balance_statement" string="Estado de cuenta de proveedor" type="object" class="oe_stat_button" icon="fa-file-text" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

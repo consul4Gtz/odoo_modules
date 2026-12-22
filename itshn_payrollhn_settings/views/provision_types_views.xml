@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View itshn.provision.types View Tree -->
+    <record id="view_itshn_provision_types_tree" model="ir.ui.view">
+        <field name="name">view.itshn.provision.types.tree</field>
+        <field name="model">itshn.provision.types</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="id" width="25"/>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- View itshn.provision.types form -->
+    <record id="view_itshn_provision_types_form" model="ir.ui.view">
+        <field name="name">view.itshn.provision.types.form</field>
+        <field name="model">itshn.provision.types</field>
+        <field name="arch" type="xml">
+            <form string="Tipos">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                            <field name="name" />
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- View itshn.provision.types search -->
+    <!-- <record id="view_itshn_provision_types_search" model="ir.ui.view">
+        <field name="name">view.itshn.provision.types.search</field>
+        <field name="model">itshn.provision.types</field>
+        <field name="arch" type="xml">
+            <search>
+                <group expand="1" string="Group By">
+                    <filter string="Name" name="name" domain="[]" context="{'group_by':'name'}"/>
+                </group>
+            </search>
+        </field>
+    </record> -->
+
+    <!-- Action itshn.provision.types -->
+    <record id="action_itshn_provision_types" model="ir.actions.act_window">
+        <field name="name">Tipos provisiones</field>
+        <field name="res_model">itshn.provision.types</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea los diferentes tipos de provisiones.
+            </p>
+        </field>
+    </record>
+
+</odoo>

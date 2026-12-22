@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!--Menus del
+        modulo-->
+
+    <record id="action_payroll_dashboard" model="ir.actions.client">
+        <field name="name">Tablero</field>
+        <field name="tag">owl_payroll_settings_dashboard_tag</field>
+     </record>
+
+        <!-- Menú Principal -->
+        <menuitem name="Ajustes HN" id="itshn_payrollhn_settings.menu_root"
+            web_icon="itshn_payrollhn_settings,static/description/icon.png"  groups="itshn_payrollhn_settings.group_payroll_admin,itshn_payrollhn_settings.group_payroll_supervisor" />
+        
+
+        <menuitem name="Tablero" id="itshn_payrollhn_settings.menu_payroll_payroll_settings_dashboard" sequence="1"
+            parent="itshn_payrollhn_settings.menu_root" action="action_payroll_dashboard"  groups="itshn_payrollhn_settings.group_payroll_admin,itshn_payrollhn_settings.group_payroll_supervisor"/>
+        <!-- Menú nóminas-->
+        <menuitem name="Nóminas" id="itshn_payrollhn_settings.menu_payroll_payroll" sequence="10"
+            parent="itshn_payrollhn_settings.menu_root" />
+
+            <!-- seccion componentes-->
+                <menuitem id="menu_components" name="Componentes" parent="itshn_payrollhn_settings.menu_payroll_payroll" sequence="10" />
+            <!-- Sub-Menú Ingresos-->
+                <!-- <menuitem id="menu_incomes" name="Ingresos" parent="itshn_payrollhn_settings.menu_payroll_payroll" sequence="10" /> -->
+                    <!-- Base -->
+                    <menuitem id="menu_income_incomes_base" name="Base" parent="menu_components" action="action_itshn_base" sequence="10" />
+                     <!-- Ingresos -->
+                    <menuitem id="menu_income_incomes_incomes" name="Ingresos" parent="menu_components" action="action_income" sequence="20" />
+                     <!-- Tipos -->
+                      <!--Submenu de menu tipos de ingresos-->
+                    <!-- <menuitem id="menu_income_types" name="Tipos" parent="menu_components"
+                        action="action_income_types" /> -->
+
+            <!-- Subs Menús  Deducciones-->
+                <!-- <menuitem id="menu_deductions" name="Deducciones" parent="itshn_payrollhn_settings.menu_payroll_payroll" sequence="20" /> -->
+
+                    <!-- Subs Menús -->
+                    <menuitem id="menu_deductions_deductions" name="Deducciones" parent="menu_components"
+                        action="action_deduction" sequence="20" />
+
+                    <!--sub Menu item que tiene como parent al menu creado en la vista deductions -->
+                    <!-- <menuitem id="menu_deductions_types" name="Tipos" parent="menu_deductions"
+                        action="action_itshn_deduction_types" /> -->
+
+            <!-- Subs Menús  Proviciones-->
+                <!-- <menuitem id="menu_provisions" name="Provisiones" parent="itshn_payrollhn_settings.menu_payroll_payroll" sequence="30" /> -->
+
+                    <!-- Subs Menús -->
+                    <menuitem id="menu_provisions_provisions" name="Provisiones" parent="menu_components"
+                        action="action_provision" sequence="30" />
+
+                    <!--sub Menu item que tiene como parent al menu creado en la vista deductions -->
+                    <!-- <menuitem id="menu_provisions_types" name="Tipos" parent="menu_provisions"
+                        action="action_itshn_provision_types" /> -->
+
+                <!-- Subs Menús  liquidations-->
+                <!-- <menuitem id="menu_liquidations" name="Liquidaciones" parent="itshn_payrollhn_settings.menu_payroll_payroll" sequence="40" /> -->
+                    <!-- Subs Menús Liquidaciones-->
+                    <menuitem id="menu_liquidations_liquidations" name="Liquidaciones" parent="menu_components"
+                        action="action_liquidation" sequence="41" />
+
+                <!-- Sub-Menú Configuración de Nomina-->
+                <menuitem id="menu_payroll_payroll_settings" name="Configuración" parent="itshn_payrollhn_settings.menu_payroll_payroll" sequence="50" groups="itshn_payrollhn_settings.group_payroll_admin,itshn_payrollhn_settings.group_payroll_supervisor" />
+                    <!-- settinghs Tipos de nomina  -->
+                    <!-- configuracion de nomina -->
+                    <!-- <menuitem id="menu_payroll_types" name="Tipos de nómina"  parent="menu_payroll_payroll_settings" sequence="10" action="action_payroll_type" /> -->
+                    <!-- Estructura -->
+                    <menuitem id="menu_payroll_structure" name="Estructura de nómina" parent="menu_payroll_payroll_settings" action="action_itshn_payroll_structure" sequence="20" />
+                     <!-- Contabilización -->
+                    <menuitem id="menu_payroll_accounting" name="Contabilización" parent="menu_payroll_payroll_settings" action="action_itshn_account" sequence="20" />
+
+        
+        <!--Menu Asistencia-->
+        <menuitem id="menu_payroll_attendance" name="Asistencia" parent="itshn_payrollhn_settings.menu_root" sequence="20" />
+            <!--Submenus-->
+            <menuitem id="menu_attendance_types" name="Tipos de asistencia" parent="menu_payroll_attendance" sequence="10" action="action_itshn_absence_type" />
+            <menuitem id="menu_devices" name="Dispositivos" parent="menu_payroll_attendance" sequence="20" action="action_itshn_attendance_device"/>
+
+        <!--Menu Acciones de personal-->
+        <menuitem id="menu_payroll_personnel_actions" name="Acciones de personal" parent="itshn_payrollhn_settings.menu_root" sequence="30" />
+            <!--Submenus-->
+            <menuitem id="menu_personnel_actions" name="Tipos de acciones de personal" parent="menu_payroll_personnel_actions" sequence="10" action="action_itshn_personal_action" />
+
+        <!--Menu Configuración-->
+        <menuitem id="menu_payroll_settings" name="Configuración" parent="itshn_payrollhn_settings.menu_root" sequence="40" />
+
+        <!--Submenus-->
+        <menuitem id="menu_settings_general" name="General" sequence="10" parent="menu_payroll_settings" action="payroll_settings_conf_action" />
+
+        <!--Areas y departamentos action_payroll_area -->
+        <menuitem id="menu_settings_area_departament" name="Areas y departamentos" sequence="12" parent="menu_payroll_settings" action="action_payroll_area" />
+        <!-- BAncos -->
+         <menuitem id="menu_settings_banks" name="Bancos" sequence="20" parent="menu_payroll_settings" action="action_itshn_bank" />
+         <!-- Vacaciones -->
+         <menuitem id="menu_settings_holidays" name="Vacaciones" sequence="30" parent="menu_payroll_settings" action="action_itshn_payroll_vacation" />
+         <!-- Menú: dentro de Configuración de Nómina HN -->
+    <menuitem id="menu_itshn_payroll_process_root"
+              name="Procesos de cálculo"
+              parent="menu_payroll_settings"  
+              action="action_itshn_payroll_process"
+              sequence="35"/>
+
+
+        <menuitem id="menu_settings_parameters" name="Parámetros"
+            parent="menu_payroll_settings" sequence="40" />
+
+        <menuitem id="menu_settings_param_isr" name="Parámetros ISR" sequence="10"
+            parent="menu_settings_parameters" action="action_itshn_payroll_isr" />
+
+        <menuitem id="menu_settings_param_ihss" name="Parámetros IHSS" sequence="20"
+            parent="menu_settings_parameters" action="action_itshn_param_ihss" />
+
+        <menuitem id="menu_settings_param_rap" name="Parámetros RAP" sequence="30"
+            parent="menu_settings_parameters" action="action_itshn_payroll_rap" />
+
+        <menuitem id="menu_settings_param_impuesto_vecinal" name="Parámetros IV" sequence="40"
+            parent="menu_settings_parameters"  action="action_itshn_ivparam"/>
+
+        <menuitem id="menu_settings_labor_journeys" name="Jornadas laborales"
+            parent="menu_payroll_settings" sequence="50"/>
+            <menuitem id="menu_settings_labor_journeys_working_hours" sequence="10" name="Tipos de jornada"
+                parent="menu_settings_labor_journeys" action="action_workday" />
+
+            <menuitem id="menu_itshn_work_schedule" sequence="20" name="Horarios de trabajo"
+                parent="menu_settings_labor_journeys" action="action_itshn_work_schedule" />
+
+            <menuitem id="menu_settings_holydays" name="Feriados" parent="menu_settings_labor_journeys"
+                action="action_payroll_holidays" sequence="30"/>
+
+    </data>
+
+
+</odoo>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_kanban_itshn_contract" model="ir.ui.view">
+        <field name="name">itshn.contract.kanban</field>
+        <field name="model">itshn.contract</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_example" default_group_by="state" quick_create="false">
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record">
+                            <div class="o_kanban_details">
+                                <strong><field name="name"/></strong><br/>
+                                <field name="employee_id"/><br/>
+                            <field name="start_date"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+
+                <t t-set="kanban_view_count" t-value="kanban_group['__domain'] and records.filtered(lambda r: r.state == 'active') | length"/>
+
+                <div class="o_kanban_group_header_title">
+                    <span>Contratos Activos</span>
+                </div>
+
+                <div class="o_kanban_group_header_buttons">
+                    <div class="o_kanban_counter">
+                        <t t-esc="kanban_view_count"/>
+                    </div>
+                </div>
+            </kanban>
+        </field>
+    </record>
+    <record id="action_itshn_contract_kanban" model="ir.actions.act_window">
+        <field name="name">Contratos</field>
+        <field name="res_model">itshn.contract</field>
+        <field name="view_mode">kanban</field>
+        <field name="help" type="html">
+            <p>Vista kanban para visualizar el estado de los contratos activos.</p>
+        </field>
+    </record>
+
+</odoo>

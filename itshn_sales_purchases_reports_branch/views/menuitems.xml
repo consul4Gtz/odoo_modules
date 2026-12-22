@@ -1,0 +1,11 @@
+<odoo>
+    <!-- menu items -  -->
+    <menuitem id="menu_sales_purchases_reports" name="Reportes de Ventas" parent="account.menu_finance_reports" sequence="10"/>
+    <menuitem id="menu_customer_sale_report_wizard" name="Reporte de ventas por Cliente" parent="menu_sales_purchases_reports" action="action_customer_sale_report_wizard" sequence="10"/>
+    <menuitem id="menu_product_sale_report" name="Reporte de Ventas por Producto" parent="menu_sales_purchases_reports" action="action_product_sale_report_wizard" sequence="20"/>
+    <!-- action_vendor_purchases_report_wizard -->
+    <menuitem id="menu_purchases_reports" name="Reportes de Compras" parent="account.menu_finance_reports" sequence="20"/>
+        <menuitem id="menu_vendor_purchase_report_wizard" name="Reporte de Compras por Proveedor" parent="menu_purchases_reports" action="action_vendor_purchases_report_wizard" sequence="10"/>
+        <menuitem id="menu_vendor_purchase_report" name="Reporte de Compras por Producto" parent="menu_purchases_reports" action="action_product_purchases_report_wizard" sequence="20"/>
+    
+</odoo>

@@ -1,0 +1,25 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'Customer Balance Statement',
+    'version': '18.0',
+    'category': 'Accounting',
+    'summary': 'Generates a customer balance statement report and supplier balance statementet.',
+    'description': 'Generates a customer balance statement report. and supplier balance statementet',
+    'author': 'IT Solutions',
+    'company': 'IT Solutions',
+    'maintainer': 'ITS',
+    'depends': ['base', 'account'],
+    'website': '',
+    'data': [
+        'views/report_paper_format.xml',
+        'report/customer_balance_report.xml',
+        'report/customer_balance_statement_report.xml',
+        'report/supplier_balance_report.xml',
+        'report/supplier_balance_statement_report.xml',
+        'views/button_res_partner.xml',
+    ],
+    'installable': True,
+    'auto_install': False,
+    'application': False,
+    'license': 'LGPL-3',
+}

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View itshn.payroll.income View List -->
+    <record id="view_itshn_payroll_income_list" model="ir.ui.view">
+        <field name="name">view.itshn.payroll.income.list</field>
+        <field name="model">itshn.payroll.income</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="id"/>
+                <field name="structure_id"/>
+                <field name="period_id"/>
+                <field name="employee_id"/>
+                <field name="income_line_id"/>
+                <field name="amount"/>
+                <field name="note"/>
+                <field name="state" optional="show" widget="badge" decoration-success="state == 'authorized'"  decoration-muted="state == 'draft'" decoration-warning="state == 'pending'" decoration-info="state == 'done'" decoration-danger="state=='cancel'" />
+                <!-- <field name="active"/> -->
+            </list>
+        </field>
+    </record>
+
+    <!-- View itshn.payroll.income form -->
+    <record id="view_itshn_payroll_income_form" model="ir.ui.view">
+        <field name="name">view.itshn.payroll.income.form</field>
+        <field name="model">itshn.payroll.income</field>
+        <field name="arch" type="xml">
+            <form string="Ingreso">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,pending,authorized,done"/>
+                    <button name="action_request_authorization"
+                            string="Solicitar Autorización"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <!-- action_set_to_pending -->
+                    <!-- <button name="action_set_to_pending"
+                            string="Pendiente de Autorizar"
+                            type="object"
+                            class="btn-warning"
+                            invisible="state != 'authorized'"/> -->
+                        
+                    <button name="action_authorized" string="Autorizar" type="object" class="btn-success" invisible="not (state == 'pending')"/>
+
+                    <button name="action_done" string="Marcar como hecho" type="object" class="btn-secondary" invisible="not (state == 'authorized')"/>
+
+                    <button name="action_cancel"
+                            string="Cancelar"
+                            type="object"
+                            class="btn-danger"
+                            confirm="¿Está seguro que desea cancelar este ingreso?"
+                            invisible="state == 'draft' or state == 'cancel'"/>
+
+                    <button name="action_reset_to_draft"
+                            string="Restablecer a borrador"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="state != 'cancel'"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="structure_id" options="{'no_create': True}"/>
+                        <field name="period_id" options="{'no_create': True}"/>
+                        <field name="employee_id" options="{'no_create': True}" domain="[('id', 'in', employee_domain_ids)]" />
+                        <field name="income_line_id" options="{'no_create': True}" />
+                        <field name="amount"/>
+                        <field name="note"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- View itshn.payroll.income search -->
+    <record id="view_itshn_payroll_income_search" model="ir.ui.view">
+        <field name="name">view.itshn.payroll.income.search</field>
+        <field name="model">itshn.payroll.income</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="structure_id"/>
+                <field name="period_id"/>
+                <field name="employee_id"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action itshn.payroll.income -->
+    <record id="action_itshn_payroll_income" model="ir.actions.act_window">
+         <field name="name">Ingresos de planilla</field>
+        <field name="res_model">itshn.payroll.income</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Registra los ingresos de planilla para los empleados según la estructura y el período seleccionado.
+                </p>
+        </field>
+    </record>
+
+</odoo>

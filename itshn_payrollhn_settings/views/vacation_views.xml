@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- FORMULARIO DE VACACIONES -->
+    <record id="view_form_itshn_payroll_vacation" model="ir.ui.view">
+        <field name="name">itshn.payroll.vacation.form</field>
+        <field name="model">itshn.payroll.vacation</field>
+        <field name="arch" type="xml">
+            <form string="Vacaciones">
+                <sheet>
+                    <div class="oe_title">
+                        <span class="o_form_label">Vacaciones</span>
+                        <h1 class="d-flex">
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="active" widget="boolean_toggle"/>
+                    </group>
+                    <notebook>
+                        <page string="Dias">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="_from"/>
+                                    <field name="_to"/>
+                                    <field name="days" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- VISTA list PRINCIPAL -->
+    <record id="view_list_itshn_payroll_vacation" model="ir.ui.view">
+        <field name="name">itshn.payroll.vacation.list</field>
+        <field name="model">itshn.payroll.vacation</field>
+        <field name="arch" type="xml">
+            <list string="Vacaciones">
+                <field name="name"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ACCIÓN -->
+    <record id="action_itshn_payroll_vacation" model="ir.actions.act_window">
+        <field name="name">Vacaciones</field>
+        <field name="res_model">itshn.payroll.vacation</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea y gestiona los registros de vacaciones de los empleados.
+            </p>
+        </field>
+    </record>
+</odoo>

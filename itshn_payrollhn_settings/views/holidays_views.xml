@@ -1,0 +1,62 @@
+<odoo>
+    <!-- Vista de formulario para itshn.payroll.holidays -->
+    <record id="view_itshn_payroll_holidays_form" model="ir.ui.view">
+        <field name="name">view.itshn.payroll.holidays.form</field>
+        <field name="model">itshn.payroll.holidays</field>
+        <field name="arch" type="xml">
+            <form string="Parámetros de Feriados">
+                <sheet>
+                    <group>
+                        <field name="periodo" placeholder="YYYY"/>
+                    </group>
+                        <notebook>
+                            <page string="Feriados">
+                                <field name="line_ids">
+                                    <list editable="bottom">
+                                        <field name="name"/>
+                                        <field name="start" widget="datetime"/>
+                                        <field name="end" widget="datetime"/>
+                                    </list>
+                                    <form string="Línea de Feriado">
+                                        <group>
+                                            <field name="name"/>
+                                            <field name="start" widget="datetime"/>
+                                            <field name="end" widget="datetime"/>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                        </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista de árbol para itshn.payroll.holidays -->
+    <record id="view_itshn_payroll_holidays_tree" model="ir.ui.view">
+        <field name="name">view.itshn.payroll.holidays.tree</field>
+        <field name="model">itshn.payroll.holidays</field>
+        <field name="arch" type="xml">
+            <list string="Parámetros de Feriados">
+                <field name="id" width="20"/>
+                <field name="periodo"/>
+                <field name="line_ids"/>
+            </list>
+        </field>
+    </record>
+
+
+    <!-- Acción para abrir la vista de itshn.payroll.holidays -->
+    <record id="action_payroll_holidays" model="ir.actions.act_window">
+        <field name="name">Feriados</field>
+        <field name="res_model">itshn.payroll.holidays</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Registra Feriados.
+            </p>
+        </field>
+    </record>
+
+
+</odoo>

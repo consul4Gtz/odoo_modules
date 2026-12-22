@@ -1,0 +1,126 @@
+<odoo>
+    <record id="view_payroll_payment_period_form" model="ir.ui.view">
+        <field name="name">itshn.payroll.payment.period.form</field>
+        <field name="model">itshn.payroll.payment.period</field>
+        <field name="arch" type="xml">
+            <form string="Nóminas">
+                 <header>
+                    <button name="action_open" string="Marcar como activo" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <!--invisible="state not in ('open', 'calculated')"-->
+                    <button name="action_cancel" string="Cancelar" type="object" invisible="state in ('draft', 'cancel')" class="btn-secondary" confirm="¿Está seguro que desea cancelar este periodo?"/>
+
+                    <button name="action_calculate" string="Calcular nóminas" type="object" class="btn-primary" invisible="state != 'open'"/>
+
+                    <button name="action_request_approval" string="Solicitar aprobación" type="object" class="btn-primary" invisible="state != 'calculated'"/>
+
+                    <button name="action_recalculate" string="Recalcular nóminas" type="object" class="btn-primary" invisible="state not in ('pending', 'calculated')"/>
+
+                    <button name="action_set_done" string="Hecho" type="object" class="btn-success" invisible="state != 'authorized'"/>
+                    
+                    <button name="action_authorize" string="Autorizar" type="object" class="btn-success" invisible="state != 'pending'"/>
+
+                    <button name="action_not_authorize" string="No autorizar" type="object" class="btn-danger" invisible="state != 'pending'"/>
+
+                    <button name="action_reset_to_draft" string="Restablecer a Borrador" type="object" class="btn-secondary" invisible="state != 'cancel'"/>
+
+                    <field name="state" widget="statusbar" statusbar_visible="draft,open,calculated,pending,authorized,done"/>
+                </header>
+                <sheet>
+                     <div class="oe_title">
+                        <span class="o_form_label">Periodo</span>
+                        <h1 class="d-flex">
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Periodo de pago">
+                         <field name="state" invisible="1"/>
+                        <field name="company_id" invisible="1" readonly="1"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="structure_id" options="{'no_create': True}"/>
+                        <field name="attendance_from"/>
+                        <field name="attendance_to"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <!-- ✅ PESTAÑA CONDICIONAL PARA CÁLCULO DE NÓMINA -->
+                        <!-- <page string="Cálculo de nómina" invisible="calculation_ids == False"> -->
+                        <page string="Cálculo de nómina">    
+                            <field name="calculation_ids" mode="list" readonly="1">
+                                <list>
+                                    <field name="id"/>
+                                    <field name="structure_id"/>
+                                    <field name="date_start"/>
+                                    <field name="date_end"/>
+                                    <field name="contract_count"/>
+                                    <field name="income_total"/>
+                                    <field name="deduction_total"/>
+                                    <field name="net_total"/>
+                                    <field name="provision_total"/>
+                                    <!-- ✅ Botón para abrir nóminas -->
+                                    <button name="action_view_payslips" string="Ver Nóminas" type="object" icon="fa-external-link-alt"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Contabilidad">
+                            <field name="payslip_ids" >
+                                <list create="false" edit="false" delete="false">
+                                    <field name="employee_id" readonly="1"/>
+                                    <field name="net_total" readonly="1"/>
+                                    <field name="move_id" readonly="1"/>
+                                    <field name="move_state" readonly="1"/>
+                                    <button name="action_open_move" type="object" icon="fa-external-link-alt" string="Abrir" invisible ="move_id == False"/>
+                                </list>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <field name="employee_id" readonly="1"/>
+                                            <field name="net_total" readonly="1"/>
+                                            <field name="move_id" readonly="1"/>   <!-- aquí sí abre -->
+                                            <field name="move_state" readonly="1"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_payroll_payment_period_list" model="ir.ui.view">
+        <field name="name">itshn.payroll.payment.period.list</field>
+        <field name="model">itshn.payroll.payment.period</field>
+        <field name="arch" type="xml">
+            <list string="Periodos de Nómina">
+                <field name="name"/>
+                <field name="structure_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="contract_count"/>
+                <field name="income_total" sum="income_total"/>
+                <field name="deduction_total" sum="deduction_total" />
+                <field name="net_total" sum="net_total"/>
+                <field name="provision_total" sum="provision_total"/>
+                
+                <field name="state" optional="show" widget="badge"   decoration-info="state == 'open'" decoration-muted="state == 'calculated'" decoration-warning="state == 'pending'"   decoration-success="state == 'authorized'"  decoration-primary="state == 'done'"  decoration-danger="state=='cancel'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_payroll_payment_period" model="ir.actions.act_window">
+        <field name="name">Gestion nómina</field>
+        <field name="res_model">itshn.payroll.payment.period</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Desde aquí puedes gestionar los periodos de pago para planillas.
+            </p>
+        </field>
+    </record>
+</odoo>

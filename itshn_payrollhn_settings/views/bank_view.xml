@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bank_form" model="ir.ui.view">
+        <field name="name">itshn.bank.form</field>
+        <field name="model">itshn.bank</field>
+        <field name="arch" type="xml">
+            <form string="Banco">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Banco..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <br/>
+                    <field name="code" readonly="1"/>
+                    <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bank_list" model="ir.ui.view">
+        <field name="name">itshn.bank.list</field>
+        <field name="model">itshn.bank</field>
+        <field name="arch" type="xml">
+            <list string="Banco">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+     <!-- Vista de búsqueda 
+     <record id="view_itshn_bank_search" model="ir.ui.view">
+        <field name="name">itshn.bank.search</field>
+        <field name="model">itshn.bank</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter string="Activos" domain="[('active', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <field name="view_id" ref="view_itshn_bank_list"/>
+        <field name="search_view_id" ref="view_itshn_bank_search"/>
+    -->
+
+    <record id="action_itshn_bank" model="ir.actions.act_window">
+        <field name="name">Bancos</field>
+        <field name="res_model">itshn.bank</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea y gestiona los bancos utilizados en la nómina.
+            </p>
+        </field>
+    
+    </record>
+
+</odoo>

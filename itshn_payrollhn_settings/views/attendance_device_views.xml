@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+    <!-- LIST view (Odoo 18 usa <list>) -->
+    <record id="view_itshn_attendance_device_list" model="ir.ui.view">
+      <field name="name">itshn.attendance.device.list</field>
+      <field name="model">itshn.attendance.device</field>
+      <field name="arch" type="xml">
+        <list string="Biometric Devices" create="true" edit="true" delete="true">
+          <field name="description"/>
+          <field name="location"/>
+          <field name="ip_address"/>
+          <field name="port"/>
+          <field name="is_sssr"/>
+          <field name="opens_doors"/>
+          <field name="active" widget="boolean_toggle"/>
+        </list>
+      </field>
+    </record>
+
+    <!-- FORM view -->
+    <record id="view_itshn_attendance_device_form" model="ir.ui.view">
+      <field name="name">itshn.attendance.device.form</field>
+      <field name="model">itshn.attendance.device</field>
+      <field name="arch" type="xml">
+        <form string="Dispositivo biométrico">
+          <sheet>
+            <div class="oe_title">
+              <label for="description" class="oe_edit_only"/>
+              <h1>
+                <field name="description" placeholder="Dispositivo de entrada principal"/>
+              </h1>
+            </div>
+            <group col="2">
+              <group string="General">
+                <field name="location" placeholder="Recepción / Sala de servidores"/>
+              </group>
+              <group string="Connectivity">
+                <field name="ip_address" placeholder="192.168.1.10"/>
+                <field name="port" placeholder="4370"/>
+              </group>
+            </group>
+            <group string="Options" col="1">
+              <group col="1">
+                <field name="is_sssr"/>
+              </group>
+              <group col="1">
+                <field name="opens_doors"/>
+              </group>
+            </group>
+          </sheet>
+          <chatter/>
+        </form>
+      </field>
+    </record>
+
+    <!-- Acción para abrir la lista + formulario -->
+    <record id="action_itshn_attendance_device" model="ir.actions.act_window">
+      <field name="name">Dispositivos biométricos</field>
+      <field name="res_model">itshn.attendance.device</field>
+      <field name="view_mode">list,form</field>
+      <field name="view_id" ref="view_itshn_attendance_device_list"/>
+      <field name="help" type="html">
+        <p>Crea y configura tus dispositivos biométricos aquí.</p>
+      </field>
+    </record>
+
+  </data>
+</odoo>

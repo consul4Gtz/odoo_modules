@@ -1,0 +1,119 @@
+<odoo>
+   <record id="view_workday_tree" model="ir.ui.view">
+        <field name="name">itshn.workday.tree</field>
+        <field name="model">itshn.workday</field>
+        <field name="arch" type="xml">
+            <list string="Workdays">
+                <field name="id"/>
+                <field name="working_day"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_workday_form" model="ir.ui.view">
+        <field name="name">itshn.workday.form</field>
+        <field name="model">itshn.workday</field>
+        <field name="arch" type="xml">
+            <form string="Jornada">
+                <group>
+                    <field name="id"/>
+                    <field name="working_day"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_workday" model="ir.actions.act_window">
+        <field name="name">Jornadas laborales</field>
+        <field name="res_model">itshn.workday</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea los diferentes tipos de jornadas laborales.
+            </p>
+        </field>
+    </record>
+    
+    <record id="view_itshn_work_schedule_form" model="ir.ui.view">
+        <field name="name">view.itshn.work.schedule.form</field>
+        <field name="model">itshn.work.schedule</field>
+        <field name="arch" type="xml">
+            <form string="Horario de Trabajo">
+                    <group>
+                        <field name="name"/>
+                        <field name="jornada_id"/>
+                    </group>
+                    <notebook>
+                        <page string="Horarios">
+                            <field name="schedule_lines">
+                                <list editable="bottom" string="Horario">
+                                    <field name="dia"/>
+                                    <field name="inicio" widget="float_time"/>
+                                    <field name="fin" widget="float_time"/>
+                                    <field name="descanso"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Horas Extras">
+                            <field name="overtime_lines">
+                                <list editable="bottom" string="Horas Extras">
+                                    <field name="porcentaje"/>
+                                    <field name="inicio" widget="float_time"/>
+                                    <field name="fin" widget="float_time"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_itshn_work_schedule_tree" model="ir.ui.view">
+        <field name="name">view.itshn.work.schedule.tree</field>
+        <field name="model">itshn.work.schedule</field>
+        <field name="arch" type="xml">
+            <list string="Horario de Trabajo">
+                <field name="name"/>
+                <field name="jornada_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_itshn_work_schedule_line_tree" model="ir.ui.view">
+        <field name="name">view.itshn.work.schedule.line.tree</field>
+        <field name="model">itshn.work.schedule.line</field>
+        <field name="arch" type="xml">
+            <list string="Horario de Trabajo - Lineas">
+                <field name="schedule_id"/>
+                <field name="dia"/>
+                <field name="inicio" widget="float_time"/>
+                <field name="fin" widget="float_time"/>
+                <field name="descanso"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_itshn_work_schedule_overtime_line_tree" model="ir.ui.view">
+        <field name="name">view.itshn.work.schedule.overtime.line.tree</field>
+        <field name="model">itshn.work.schedule.overtime.line</field>
+        <field name="arch" type="xml">
+            <list string="Horas Extras">
+                <field name="schedule_id"/>
+                <field name="porcentaje"/>
+                <field name="inicio" widget="float_time"/>
+                <field name="fin" widget="float_time"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_itshn_work_schedule" model="ir.actions.act_window">
+        <field name="name">Horarios de Trabajo</field>
+        <field name="res_model">itshn.work.schedule</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea los diferentes horarios de trabajo.
+            </p>
+        </field>
+    </record>
+</odoo>

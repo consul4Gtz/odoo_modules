@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <template id="customer_balance_report_template">
+            <t t-call="web.basic_layout">
+                <t t-set="company" t-value="env.company" />
+                <div class="page" style="color: black;">
+                    <style>
+                        table.table-sm tbody tr.custom-border td{border-top: 2px solid black
+                        !important;}
+                    </style>
+                    <div class="header">
+                        <div class="row" style="border-bottom:1px solid #000000">
+                            <div class="col-3">
+                                <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="margin-top:1%;max-height: 200px; max-width: 215px;height:120px;padding-top:10px;padding-bottom:25px;padding-left:5px;padding-right:5px" alt="Logo"/>
+                       
+                            </div>
+                            <div class="col-9" style="font-size: 16px; text-align:end">
+                                <span t-esc="company_name"
+                                    style="font-weight:bold;font-size:22px" />
+                                <br />
+                                <span>RTN:</span>
+                                <span t-esc="company_vat" />
+                                <br />
+                                <span>Dirección: </span>
+                                <t t-set="address" t-value="''"/>
+                                <t t-if="company_street">
+                                    <t t-set="address" t-value="address + company_street"/>
+                                </t>
+                                <t t-if="company_street2">
+                                    <t t-set="address" t-value="address + ', ' + company_street2"/>
+                                </t>
+                                <t t-if="company_city">
+                                    <t t-set="address" t-value="address + ', ' + company_city"/>
+                                </t>
+                                <t t-if="company_state_id">
+                                    <t t-set="address" t-value="address + ', ' + company_state_id"/>
+                                </t>
+                                <t t-if="company_country_id">
+                                    <t t-set="address" t-value="address + ', ' + company_country_id"/>
+                                </t>
+                                <span t-esc="address"/>
+                                <br />
+                                <span>Email:</span>
+                                <span t-esc="company_email" />
+                                <span>|</span>
+                                <span>Tel:</span>
+                                <span t-esc="company_phone" />
+                            </div>
+                        </div>
+                    </div>
+                    <div style="text-align:center;margin:0;padding:0;font-size:18px">
+                        <span style="font-weight:bold; ">ESTADO DE CUENTA DE
+                            CLIENTE</span> 
+                    </div>
+                    <!--Datos
+                    del cliente-->
+                    <br />
+                    <div class="row">
+                        <div class="col-2">
+                            
+                        <br />
+                            <span style="font-weight:bold">Cliente: </span>
+                        </div>
+                        <div class="col-10">
+                            <div class="col-12">  
+                        <br />
+                                <span t-esc="name" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-top:0px">
+                        <div class="col-2">
+                            <span style="font-weight:bold">Dirección: </span>
+                        </div>
+                        <div class="col-10">
+                            <div class="col-12">
+                                <t t-if="contact_address_complete">
+                                    <span t-esc="contact_address_complete"/>
+                                </t>
+                                <t t-else="">
+                                    <span style="color: white;">---------------</span>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-2">
+                            <span style="font-weight:bold"> RTN / ID:</span>
+                        </div>
+                        <div class="col-10">
+                            <div class="col-12">
+                                <t t-if="vat">
+                                    <span t-esc="vat" />
+                                </t>
+                                <t t-else="">
+                                    <span style="color: white;">---------------</span>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-2">
+                            <span style="font-weight:bold">Moneda: </span>
+                        </div>
+                        <div class="col-10">
+                            <div class="col-12">
+                                <span t-esc="currency_id_label" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--Body-->
+                    <br />
+                    <span style="font-weight:bold; font-size:16px">Facturas</span>
+                    <table class="table table-sm" style="font-size:14px">
+                        <thead>
+                            <tr>
+                                <th>Documento</th>
+                                <th style="text-align:center">Fecha</th>
+                                <th style="text-align:center">Vencimiento</th>
+                                <th style="text-align:center">Días Vencidos</th>
+                                <th style="text-align:right">SubTotal</th>
+                                <th style="text-align:right">Impuesto</th>
+                                <th style="text-align:right">Total</th>
+                                <th style="text-align:right;">Saldo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="open_invoices" t-as="invoice">
+                                <tr>
+                                    <td>
+                                        <span t-esc="invoice['name']" />
+                                    </td>
+                                    <td style="text-align:center">
+                                        <span t-esc="invoice['invoice_date']" />
+                                    </td>
+                                    <td style="text-align:center">
+                                        <span t-esc="invoice['invoice_date_due']" />
+                                    </td>
+                                    <td style="text-align:center">
+                                        <span t-esc="invoice['days_overdue']" />
+                                    </td>
+                                    <td style="text-align:right">
+                                        <span t-esc="invoice['amount_untaxed']"
+                                            t-options="{'widget': 'monetary', 'display_currency': env.company.currency_id}" />
+                                    </td>
+                                    <td style="text-align:right">
+                                        <span t-esc="invoice['amount_tax']"
+                                            t-options="{'widget': 'monetary', 'display_currency': env.company.currency_id}" />
+                                    </td>
+                                    <td style="text-align:right">
+                                        <span t-esc="invoice['amount_total']"
+                                            t-options="{'widget': 'monetary', 'display_currency': env.company.currency_id}" />
+                                    </td>
+                                    <td style="text-align:right">
+                                        <span t-esc="invoice['amount_residual']"
+                                            t-options="{'widget': 'monetary', 'display_currency': env.company.currency_id}" />
+                                    </td>
+                                </tr>
+                            </t>
+                            <!-- Espacio en blanco para separar total -->
+                            <tr>
+                                <td colspan="8" style="height: 10px; color: white;">--</td>
+                            </tr>
+
+                            <!-- Fila de Totales -->
+                            <tr style="border-top: 1px solid black;" class="custom-border">
+                                <td colspan="5"></td>
+                                <td colspan="1"
+                                    style="font-weight:bold; text-align:right; vertical-align:middle;">
+                                    Total</td>
+                                <td colspan="1" style="font-weight:bold; text-align:right;">
+                                    <span t-esc="total_inv_amount_total"
+                                        t-options="{'widget': 'monetary', 'display_currency': env.company.currency_id}" />
+                                </td>
+                                <td colspan="1" style="font-weight:bold; text-align:right;">
+                                    <span t-esc="total_inv_amount_residual"
+                                        t-options="{'widget': 'monetary', 'display_currency': env.company.currency_id}" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <br />
+
+                    <span style="font-weight:bold; font-size:16px">Notas de Credito</span>
+
+                    <!--Notas
+                   de Credito-->
+                    <!-- -->
+                    <table class="table table-sm" style="font-size:14px">
+                        <thead>
+                            <tr>
+                                <th>Documento</th>
+                                <th style="text-align:center">Fecha</th>
+                                <th style="text-align:center">Vencimiento</th>
+                                <th style="text-align:center">Dias Vencidos</th>
+                                <th style="text-align:right">SubTotal</th>
+                                <th style="text-align:right">Impuesto</th>
+                                <th style="text-align:right">Total</th>
+                                <th style="text-align:right;">Saldo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="credit_notes" t-as="credit_note">
+                                <tr>
+                                    <td>
+                                        <span t-esc="credit_note['name']" />
+                                    </td>
+                                    <td style="text-align:center">
+                                        <span t-esc="credit_note['invoice_date']" />
+                                    </td>
+                                    <td style="text-align:center">
+                                        <span t-esc="credit_note['invoice_date_due']" />
+                                    </td>
+                                    <td style="text-align:center">
+                                        <span t-esc="credit_note['days_overdue']" />
+                                    </td>
+                                    <td style="text-align:right">
+                                        <span t-esc="credit_note['amount_untaxed']"
+                                            t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: env.company.currency_id}" />
+                                    </td>
+                                    <td style="text-align:right">
+                                        <span t-esc="credit_note['amount_tax']"
+                                            t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: env.company.currency_id}" />
+                                    </td>
+                                    <td style="text-align:right">
+                                        <span t-esc="credit_note['amount_total']"
+                                            t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: env.company.currency_id}" />
+                                    </td>
+                                    <td style="text-align:right">
+                                        <span t-esc="credit_note['amount_residual']"
+                                            t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: env.company.currency_id}" />
+                                    </td>
+                                </tr>
+                            </t>
+                            <tr>
+                                <td />
+                                <td />
+                                <td />
+                                <td />
+                                <td />
+                                <td />
+                                <td />
+                                <td style="color: white;">--</td>
+                            </tr>
+                            <tr style="border-top:1px;" class="custom-border">
+                                <td />
+                                <td />
+                                <td />
+                                <td />
+                                <td />
+                                <td style="font-weight:bold;text-align:right;vertical-align:middle;">
+                                    Total</td>
+                                <td style="font-weight:bold;text-align:right;">
+                                    <span t-esc="credit_note_total_amount"
+                                        t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: env.company.currency_id}" />
+                                </td>
+                                <td style="font-weight:bold;text-align:right;">
+                                    <span t-esc="credit_note_total_amount_residual"
+                                        t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: env.company.currency_id}" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <br />
+                    <!--Recibos
+               de pago-->
+                    <span style="font-weight:bold; font-size:16px">Recibos de pago</span>
+                    <table class="table table-sm" style="font-size:14px">
+                        <thead>
+                            <tr>
+                                <th colspan="5">Documento</th>
+                                <th style="text-align:center">Fecha</th>
+                                <th style="text-align:right">SubTotal</th>
+                                <th style="text-align:right">Impuesto</th>
+                                <th style="text-align:right">Total</th>
+                                <th style="text-align:right">Saldo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="payment_receipts" t-as="payment">
+                                <tr>
+                                    <td colspan="5">
+                                        <span t-esc="payment['name']" />
+                                    </td> <!--
+                               Nombre del recibo de pago -->
+                                    <td style="text-align:center">
+                                        <span t-esc="payment['date']" />
+                                    </td> <!--Fecha
+                                del pago -->
+                                    <td style="text-align:right">
+                                        <span t-esc="payment['amount_untaxed']"
+                                            t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: env.company.currency_id}" />
+                                    </td> <!--
+                                Subtotal -->
+                                    <td style="text-align:right">
+                                        <span t-esc="payment['amount_tax']"
+                                            t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: env.company.currency_id}" />
+                                    </td> <!--Impuesto -->
+                                    <td style="text-align:right">
+                                        <span t-esc="payment['amount']"
+                                            t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: env.company.currency_id}" />
+                                    </td> <!--Total -->
+                                    <td style="text-align:right">
+                                        <span t-esc="payment['amount_residual']"
+                                            t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: env.company.currency_id}" />
+                                    </td> <!--Saldo -->
+                                </tr>
+                            </t>
+                            <tr>
+                                <td colspan="5" />
+                                <td />
+                                <td />
+                                <td />
+                                <td />
+                                <td style="color: white;">--</td>
+                            </tr>
+                            <tr style="border-top:1px;" class="custom-border">
+                                <td colspan="5" />
+                                <td />
+                                <td />
+                                <td
+                                    style="font-weight:bold;text-align:right;vertical-align:middle;">
+                                    Total</td>
+                                <td style="font-weight:bold;text-align:right;">
+                                    <span t-esc="payments_total_amount"
+                                        t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: env.company.currency_id}" />
+
+                                </td>
+                                <td style="font-weight:bold;text-align:right;">
+                                    <span t-esc="payments_total_amount_residual"
+                                        t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: env.company.currency_id}" />
+                                </td>
+                            </tr>
+                            <tr style="border: none;">
+                                <td colspan="5" style="color: white; border: 0px solid white;" />
+                                <td style="color: white; border: 0px solid white;" />
+                                <td style="color: white; border: 0px solid white;" />
+                                <td style="color: white; border: 0px solid white;" />
+                                <td style="color: white; border: 0px solid white;">--</td>
+                            </tr>
+                            <tr style="border: none;">
+                                <td style="color: white; border: 0px solid white;" colspan="5" />
+                                <td style="color: white; border: 0px solid white;" />
+                                <td style="color: white; border: 0px solid white;" />
+                                <td style="color: white; border: 0px solid white;" />
+                                <td
+                                    style="font-weight:bold; border: 0px solid white; text-align:right;vertical-align:middle;font-size:16px;">
+                                    Balance</td>
+                                <td
+                                    style="font-weight:bold; border: 0px solid white; text-align:right;font-size:16px">
+                                    <span t-esc="final_balance"
+                                        t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: env.company.currency_id}" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <br />
+
+                    <div class="footer">
+                        <div class="text-center"
+                            style="border-top: 1px solid black;margin-top:20px;">
+                            <div class="text-right"
+                                style="font-size:15px;font-weight:bold;text-align:end">
+                                <span style="">Paginá: </span>
+                                <span class="page" />
+                                <span>/</span>
+                                <span class="topage" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </t>
+
+        </template>
+    </data>
+</openerp>

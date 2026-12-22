@@ -1,0 +1,15 @@
+<odoo>
+    <record id="view_move_form_special_fields" model="ir.ui.view">
+        <field name="name">account.move.form.special.fields</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ref']" position="before">
+                <!-- Campo invisible para permitir usarlo en attrs -->
+                <field name="is_special_customer" invisible="1"/>
+                <field name="final_consumer_name" invisible="not is_special_customer"/>
+                <field name="final_consumer_rtn" invisible="not is_special_customer"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

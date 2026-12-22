@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View itshn.payroll.test View Tree -->
+    <record id="view_itshn_payroll_test_tree" model="ir.ui.view">
+        <field name="name">view.itshn.payroll.isr.tree</field>
+        <field name="model">itshn.payroll.isr</field>
+        <field name="arch" type="xml">
+            <list string="Parámetros ISR">
+                <field name="id_isr"/>
+                <field name="periodo"/>
+                <field name="salario_minimo"/>
+                <field name="tercera_edad"/>
+                <field name="jubilado"/>
+                <field name="gasto_medico"/>
+                <field name="gasto_medico_3ra_edad"/>
+                <field name ="gasto_medico_jubilado"/>
+                <field name="ppspa"/>
+                <field name="estado" widget="boolean_toggle"/>
+                <field name="currency_id" invisible="0"/>
+            </list>
+            
+        </field>
+        <!-- <field name="domain">[('company_id', '=', current_company_id)]</field> -->
+    </record>
+
+    <!-- View itshn.payroll.test form -->
+    <record id="view_itshn_payroll_test_form" model="ir.ui.view">
+    <field name="name">view.itshn.payroll.isr.form</field>
+    <field name="model">itshn.payroll.isr</field>
+    <field name="arch" type="xml">
+        <form string="Parámetros ISR">
+            <header>
+                <h1><field name="id_isr" readonly="1"/></h1>
+            </header>
+                <group>
+                    <group>
+                        <field name="periodo" placeholder="YYYY"/>
+                        <field name="salario_minimo"/>
+                        <field name="tercera_edad"/>
+                        <field name="jubilado"/>
+                        <field name="gasto_medico"/>
+                    </group>
+                    <group>
+                        <field name="gasto_medico_3ra_edad"/>
+                        <field name="gasto_medico_jubilado"/>
+                        <field name="ppspa"/>
+                        <field name="estado" widget="boolean_toggle"/>
+                    </group>
+                </group>
+                <notebook>
+                    <page string="Tabla Progresiva ISR">
+                        <field name="tabla_progresiva_ids">
+                            <list string="Tabla Progresiva">
+                                <field name="sequence" string="ID"/>
+                                <field name="minimo"/>
+                                <field name="maximo"/>
+                                <field name="residuo"/>
+                                <field name="porcentaje"/>
+                            </list>
+                            <form>
+                                <group>
+                                    <field name="minimo"/>
+                                    <field name="maximo"/>
+                                    <field name="residuo"/>
+                                    <field name="porcentaje"/>
+                                </group>
+                            </form>
+                        </field>
+                    </page>
+                </notebook>
+        </form>
+    </field>
+</record>
+
+
+  
+    <!-- Action itshn.payroll.test -->
+    <record id="action_itshn_payroll_isr" model="ir.actions.act_window">
+        <field name="name">Parámetros ISR</field>
+        <field name="res_model">itshn.payroll.isr</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Parámetros ISR
+            </p>
+        </field>
+    </record>
+
+</odoo>

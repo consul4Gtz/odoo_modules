@@ -1,0 +1,14 @@
+<odoo>
+    <record id="view_pos_pos_form" model="ir.ui.view">
+        <field name="name">pos.order.form.custom.product</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='price_unit']" position='after'>
+                <field name="packaging_qty"/>
+                <field name="product_packaging_id"/>
+                <field name="packaging_price"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

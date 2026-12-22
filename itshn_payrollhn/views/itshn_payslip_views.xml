@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View itshn.payslip View List -->
+    <record id="view_itshn_payslip_list" model="ir.ui.view">
+        <field name="name">view.itshn.payslip.list</field>
+        <field name="model">itshn.payslip</field>
+        <field name="arch" type="xml">
+            <list create="false" string="Detalle de Planilla">
+                <field name="name"/>
+                <field name="period_description"/>
+                <field name="structure_payroll"/>
+                <field name="employee_id"/>
+                <field name="contract_id"/>
+                <field name="days"/>
+                <field name="income"/>
+                <field name="deduction"/>
+                <field name="provision"/>
+                <field name="net_total"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- View itshn.payslip form -->
+    <record id="view_itshn_payslip_form" model="ir.ui.view">
+        <field name="name">view.itshn.payslip.form</field>
+        <field name="model">itshn.payslip</field>
+        <field name="arch" type="xml">
+            <form string="Detalle de Planilla" create="false">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                     <div class="oe_title">
+                        <span class="o_form_label">Recibo de pago</span>
+                        <h1 class="d-flex">
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                      <group>
+                        <field name="employee_id" readonly="1"/>
+                        <field name="contract_id" readonly="1"/>
+                        <field name="calculation_id" invisible="1"/>
+                    </group>
+
+                    <group string="Resumen de Cálculo">
+                        
+                        
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Asistencia">
+                            <group>
+                                <field name="days"/>
+                            </group>
+                            <group string="ausencias">
+                            </group>
+                        </page>
+                        <page string="Cálculo salarial">
+                           <field name="payslip_line_ids" readonly="1"> 
+                                    <list editable="bottom">
+                                        <field name="type" column_invisible="1"/>
+                                        <field name="name" readonly="1"/>
+                                        <field name="amount" readonly="1"/>
+                                    </list>
+                                    <form string="Estructura Salarial">
+                                        <group>
+                                            <field name="type"/>
+                                            <field name="name"/>
+                                            <field name="amount"/>
+                                        </group>
+                                    </form>
+                                </field>
+                            
+                        </page>
+                        <page string="Informacion">
+                            <group>
+                                <field name="salary_daily" readonly="1"/>
+                        <field name="income"/>
+                        <field name="deduction"/>
+                        <field name="provision"/>
+                        <field name="net_total" readonly="1"/>
+                            </group>
+                            
+                        </page>
+                        <page string="Otra información">
+                            <group string="Contabilidad" >
+                                <field name="move_id" readonly="1"/>
+                                <field name="move_state" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- View itshn.payslip search -->
+    <record id="view_itshn_payslip_search" model="ir.ui.view">
+        <field name="name">view.itshn.payslip.search</field>
+        <field name="model">itshn.payslip</field>
+        <field name="arch" type="xml">
+            <search>
+                 <field name="employee_id"/>
+                <field name="contract_id"/>
+                <field name="days"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action itshn.payslip -->
+   <record id="action_itshn_payslip" model="ir.actions.act_window">
+        <field name="name">Detalle de Planilla</field>
+        <field name="res_model">itshn.payslip</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p>No hay registros de planilla generados.</p>
+        </field>
+    </record>
+
+</odoo>

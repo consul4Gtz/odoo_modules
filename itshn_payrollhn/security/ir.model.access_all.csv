@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_itshn_contract_manager,itshn_contract_manager,model_itshn_contract,,1,1,1,1
+access_itshn_contract_structure_rel_manager,itshn_contract_structure_rel_manager,model_itshn_contract_structure_rel,,1,1,1,1
+access_itshn_payroll_payment_period_manager,itshn_payroll_payment_period_manager,model_itshn_payroll_payment_period,,1,1,1,1
+access_itshn_payroll_calculation_manager,itshn_payroll_calculation_manager,model_itshn_payroll_calculation,,1,1,1,1
+access_itshn_payslip_manager,itshn_payslip_manager,model_itshn_payslip,,1,1,1,1
+access_itshn_payroll_income_manager,itshn_payroll_income_manager,model_itshn_payroll_income,,1,1,1,1
+access_itshn_payslip_line_manager,itshn_payslip_line_manager,model_itshn_payslip_line,,1,1,1,1
+access_itshn_payroll_deduction_manager,itshn_payroll_deduction_manager,model_itshn_payroll_deduction,,1,1,1,1

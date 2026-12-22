@@ -1,0 +1,46 @@
+<odoo>
+    <data>
+        <!-- Vista de formulario -->
+        <record id="view_payroll_type_form" model="ir.ui.view">
+            <field name="name">itshn.type.form</field>
+            <field name="model">itshn.type</field>
+            <field name="arch" type="xml">
+                <form string="Tipos de nómina">
+                    <sheet>
+                        <group>
+                            <field name="name" />
+                            <field name="frecuencia_mensual" />
+                            <field name="estado" widget="boolean_toggle" />
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vista de árbol -->
+        <record id="view_payroll_type_tree" model="ir.ui.view">
+            <field name="name">itshn.type.tree</field>
+            <field name="model">itshn.type</field>
+            <field name="arch" type="xml">
+                <list string="Tipos de Nómina">
+                    <field name="id" width="25"/>
+                    <field name="name" />
+                    <field name="frecuencia_mensual" />
+                    <field name="estado" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Acción -->
+        <record id="action_payroll_type" model="ir.actions.act_window">
+            <field name="name">Tipos de Nómina</field>
+            <field name="res_model">itshn.type</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Tipos de Nómina
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

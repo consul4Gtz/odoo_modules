@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><data>
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree/field[@name='price_unit']" position="after">
+                <field name="packaging_price" force_save="1"/>
+            </xpath>
+            <xpath expr="//tree/field[@name='product_packaging_qty']" position="attributes">
+                <attribute name="string">Cant.de Emp.</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='product_uom_qty']" position="attributes">
+                <attribute name="string">Und. X Emp.</attribute>
+            </xpath>
+        </field>
+    </record>
+</data></odoo>

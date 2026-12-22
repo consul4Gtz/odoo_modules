@@ -1,0 +1,47 @@
+<odoo>
+    <record id="res_config_settings_view_form_payroll" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.payroll</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="10"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Nómina HN" name="itshn_payroll_settings" groups="base.group_user">
+                    <block name="payroll_setting_container" title="Ajustes Generales">
+                        <setting id="excedente_en_meses" help="Define el excedente en meses para 13avo/14avo">
+                            <field name="excedente_en_meses"/>
+                            <span>meses</span>
+                        </setting>
+                    </block>
+                    <block name="payroll_setting_payroll" title="Parametros Nómina">
+                        <setting id="tipo_nomina_13avo_id" help="13avo mes">
+                            <!-- <field name="excedente_en_meses"/> -->
+
+                            <!-- <label for="tipo_nomina_13avo_id" string="13avo"/> -->
+                            <field name="tipo_nomina_13avo_id" />
+
+                        </setting>
+                        <setting id="tipo_nomina_14avo_id" help="14avo mes">
+                            <!-- <field name="excedente_en_meses"/> -->
+
+                            <!-- <label for="tipo_nomina_13avo_id" string="13avo"/> -->
+                            <field name="tipo_nomina_14avo_id" />
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="payroll_settings_conf_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="res_config_settings_view_form_payroll"/>
+        <field name="target">inline</field>
+        <field name="context">{'module' : 'itshn_payroll_settings', 'bin_size': False}</field>
+    </record>
+    <!--Menu config -->
+    <menuitem id="menu_payroll_settings" name="Ajustes de Nómina" parent="base.menu_config" action="payroll_settings_conf_action" sequence="10"/>
+
+</odoo>

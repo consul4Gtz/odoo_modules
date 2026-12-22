@@ -1,0 +1,35 @@
+{
+    'name': 'itshn_payroll_settings',
+    'version': '18.0',
+    'category': 'Human Resources',
+    'summary': 'Module for managing payroll settings including deductions and incomes',
+    'description': """
+        This module allows you to configure payroll settings, manage deductions, and incomes.
+    """,
+    'author': 'ITSHN',
+    'website': '',
+    'depends': ['base'],
+    'images': [
+        'static/description/icon.png',
+        ],
+    "data": [
+        "security/ir.model.access.csv",
+        "views/payroll_type_views.xml",
+        "views/deduction_views.xml",
+        "views/deduction_types_views.xml",
+        "views/income_views.xml",
+        "views/income_types_views.xml",
+        "views/itshn_isr_param_views.xml",
+        "views/itshn_ihss_param_views.xml",
+        "views/itshn_payroll_conf.xml",
+        "views/itshn_rap_param_views.xml",
+        "views/payroll_working_day_views.xml",
+        "views/settings_views.xml",
+        "views/holidays_views.xml",
+        "views/itshn_ivparam_views.xml",
+        "views/menus_views.xml",
+    ],
+    'license': 'AGPL-3',
+    'installable': True,
+    'application': True,
+}
