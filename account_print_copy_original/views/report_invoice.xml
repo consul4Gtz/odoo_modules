@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<odoo>
+    <template id="report_invoice_document_inherit_original_print" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@name='reference']" position="after">
+            <div class="col-auto mw-100 mb-2" name="original_print">
+                <strong>Impresión:</strong>
+                <p class="m-0"><span t-esc="'Original' if o.original_print else 'Copia'"/></p>
+            </div>
+        </xpath>
+        <xpath expr="//p[@name='note']" position="after">
+            <span t-esc="o.set_uncheck_original_print()"/>
+        </xpath>
+    </template>
+</odoo>

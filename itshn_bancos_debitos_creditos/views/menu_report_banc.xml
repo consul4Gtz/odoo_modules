@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_banc_template" inherit_id="account_reports.line_template" primary="True">
+        <xpath expr="//*[hasclass('dropdown-menu')]" position="inside">
+            <a role="menuitem" tabindex="-1" t-att-data-line_id="line['id']" action="caret_option_open_record_form" class="dropdown-item">Ir a Documento</a>
+        </xpath>
+    </template>
+    <template id="report_banc_main_template" inherit_id="account_reports.main_template" primary="True">
+        <xpath expr="//table" position="attributes">
+            <attribute name="class">o_account_reports_table table-striped table-hover table-bold-unfold</attribute>
+        </xpath>
+    </template>
+    <record id="report_banc" model="account.report">
+        <field name="name">Reporte Debitos y Creditos</field>
+        <field name="filter_unfold_all" eval="False"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="line_template">itshn_bancos_debitos_creditos.report_banc_template</field>
+        <field name="main_template">itshn_bancos_debitos_creditos.report_banc_main_template</field>
+        <field name="filter_multi_company">selector</field>
+        <field name="custom_handler_model_id" ref="model_itshn_banco_reporte"/>
+        <field name="column_ids">
+            <record id="report_banc_fecha" model="account.report.column">
+                <field name="name">Fecha</field>
+                <field name="expression_label">fecha</field>
+                <field name="figure_type">none</field>
+            </record>
+            <record id="report_banc_desc" model="account.report.column">
+                <field  name="name">Descripcion</field>
+                <field  name="expression_label">descripcion</field>
+                <field name="figure_type">none</field>
+            </record>
+            <record id="report_banc_ref" model="account.report.column">
+                <field  name="name">Referencia</field>
+                <field name="expression_label">referencia</field>
+                <field name="figure_type">none</field>
+            </record>
+            <record id="report_banc_banc" model="account.report.column">
+                <field name="name">Banco</field>
+                <field name="expression_label">banco</field>
+                <field name="figure_type">none</field>
+            </record>
+            <record id="report_banc_moned" model="account.report.column">
+                <field name="name">Moneda</field>
+                <field name="expression_label">moneda</field>
+                <field name="figure_type">none</field>
+            </record>
+            <record id="report_banc_conc" model="account.report.column">
+                <field name="name">Concepto</field>
+                <field name="expression_label">concepto</field>
+                <field name="figure_type">none</field>
+            </record>
+            <record id="report_banc_tipo" model="account.report.column">
+                <field name="name">Tipo</field>
+                <field name="expression_label">tipo</field>
+                <field name="figure_type">none</field>
+            </record>
+            <record id="report_banc_etiq" model="account.report.column">
+                <field name="name">Etiqueta</field>
+                <field name="expression_label">etiqueta</field>
+                <field name="figure_type">none</field>
+            </record>
+            <record id="report_banc_monto" model="account.report.column">
+                <field name="name">Monto</field>
+                <field name="expression_label">monto</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="report_banc_etiqan" model="account.report.column">
+                <field name="name">Etiqueta Analitica</field>
+                <field name="expression_label">etiqueta_analitica</field>
+                <field name="figure_type">none</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="action_report_banc" model="ir.actions.client">
+        <field name="name">Debitos y Creditos Bancarios</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('itshn_bancos_debitos_creditos.report_banc')}"/>
+    </record>
+    <menuitem id="menu_report_banc" name="Debitos y creditos bancarios" action="action_report_banc" parent="account_reports.account_reports_audit_reports_menu" groups="account.group_account_user"/>
+</odoo>
+

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form" model="ir.ui.view">
+        <field name="name">view.move.form</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@id='other_tab']" position="inside">
+                <group name="l10n_hn_edi" invisible = "l10n_latam_use_documents == False">
+                    <group>
+                        <field name="l10n_hn_edi_cai_id"
+                           />
+                    </group>
+                    <group>
+                        <field name="l10n_hn_edi_sag"/>
+                        <field name="l10n_hn_edi_exempt_order"/>
+                        <field name="l10n_hn_edi_exempt_certificate"/>
+			            <field name="l10n_hn_edi_diplomatic_number"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

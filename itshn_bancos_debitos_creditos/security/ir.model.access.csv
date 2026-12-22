@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_itshn_bancos_conceptos,access_itshn_bancos_conceptos,model_itshn_bancos_conceptos,account.group_account_manager,1,1,1,1
+access_itshn_bancos_documento,access_itshn_bancos_documento,model_itshn_bancos_documento,account.group_account_manager,1,1,1,1
+access_itshn_bancos_linea,access_itshn_bancos_linea,model_itshn_bancos_linea,account.group_account_manager,1,1,1,1

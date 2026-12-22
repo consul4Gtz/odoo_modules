@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="assets_common" inherit_id="web.assets_common" name="report_banc assets">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/itshn_bancos_debitos_creditos/static/src/js/report_banc_style.js"/>
+        </xpath>
+    </template>
+</odoo>

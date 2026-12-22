@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View itshn.customer.sale.report search -->
+    <record id="view_itshn_customer_sale_report_search" model="ir.ui.view">
+        <field name="name">view.itshn.customer.sale.report.search</field>
+        <field name="model">itshn.customer.sale.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="type"/>
+                <!-- <field name="document"/> -->
+                <field name="document_name"/>
+                <field name="customer"/>
+                <field name="accounting_date" />
+                <field name="due_date"/>
+                <field name="subtotal"/>
+                <field name="tax_total"/>
+                <field name="total"/>
+                <field name="gross_profit"/>
+                <field name="gross_profit_percentage"/>
+                <field name="payment_state"/>
+
+                <group >
+                    <filter string="Tipo" name="type" domain="[]" context="{'group_by':'type'}"/>
+                    <filter string="Cliente" name="customer" domain="[]" context="{'group_by':'customer'}"/>
+                    <filter string="Fecha Contabilización" name="accounting_date" domain="[]" context="{'group_by':'accounting_date'}"/>
+                    <filter string="Compañía" name="company_id" domain="[]" context="{'group_by':'company_id'}"/>
+                    <filter string="Estado de Pago" name="payment_state" domain="[]" context="{'group_by':'payment_state'}"/>
+
+                </group>
+            </search>
+        </field>
+    </record>
+    
+
+    <!-- Vista list del Reporte -->
+    <record id="view_customer_sale_report_list" model="ir.ui.view">
+        <field name="name">view.customer.sale.report.list</field>
+        <field name="model">itshn.customer.sale.report</field>
+        <field name="arch" type="xml">
+            <list create="false">
+                <field name="type"/>
+                <field name="document" column_invisible="1"/>
+                <field name="document_name" width="200"/>
+                <field name="accounting_date" width="200" />
+                <field name="due_date" width="200"/>
+                <field name="customer" width="350"/>
+                <field name="subtotal" sum="subtotal" widget="monetary" options="{'currency_field': 'currency_local_id'}" />
+                <field name="tax_total" sum="tax_total" widget="monetary" options="{'currency_field': 'currency_local_id'}"/> 
+                <field name="total" sum="Total" widget="monetary" options="{'currency_field': 'currency_local_id'}"/>
+                <field name="cost" sum="Cost" widget="monetary" options="{'currency_field': 'currency_local_id'}"/>
+                <field name="gross_profit" sum="gross_profit" widget="monetary" options="{'currency_field': 'currency_local_id'}"/>
+                <field name="gross_profit_percentage"/>
+                <field name="payment_state"/>
+                <field name="currency_local_id" column_invisible="1"/> 
+
+            </list>
+        </field>
+    </record>
+
+    <!-- Action itshn.customer.sale.report -->
+    <record id="action_customer_sale_report" model="ir.actions.act_window">
+        <field name="name">Reporte de Ventas por Cliente </field>
+        <field name="res_model">itshn.customer.sale.report</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="view_itshn_customer_sale_report_search"/>
+    </record>
+
+
+</odoo>

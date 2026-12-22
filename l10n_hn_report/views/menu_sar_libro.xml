@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+   
+    <!--<template id="l10n_hn_sar_template" inherit_id="account_reports.line_template" primary="True">
+        <xpath expr="//*[hasclass('dropdown-menu')]" position="inside">
+            <a role="menuitem" tabindex="-1" t-att-data-line_id="line['id']" action="caret_option_open_record_form" class="dropdown-item" >Ir a Factura</a>
+        </xpath>
+    </template>
+    <template id="l10n_hn_sar_main_template" inherit_id="account_reports.main_template" primary="True">
+        <xpath expr="//table" position="attributes">
+            <attribute name="class">o_account_reports_table table-striped table-hover table-bold-unfold</attribute>
+        </xpath>
+    </template>-->
+
+    <record id="report_l10n_hn_sar_libro" model="account.report">
+        <field name="name">Reporte de Ventas</field>
+        <field name="filter_unfold_all" eval="False"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_partner" eval="True"/>
+        <field name="filter_journals" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <!--<field name="line_template">l10n_hn_report.l10n_hn_sar_template</field>
+        <field name="main_template">l10n_hn_report.l10n_hn_sar_main_template</field>-->
+        <field name="filter_multi_company">selector</field>
+        <field name="custom_handler_model_id" ref="model_l10n_hn_sar_libro"/>
+        <field name="column_ids">
+            <record id="l10n_hn_sar_1" model="account.report.column">
+                <field name="name">No. Documento</field>
+                <field name="expression_label">factura</field>
+               
+            </record>
+            <record id="l10n_hn_sar_3" model="account.report.column">
+                <field name="name">Cliente</field>
+                <field name="expression_label">empresa</field>
+               
+            </record>
+            <record id="l10n_hn_sar" model="account.report.column">
+                <field name="name">RTN</field>
+                <field name="expression_label">rtn</field>
+               
+            </record>
+            <record id="l10n_hn_sar_4" model="account.report.column">
+                <field name="name">Grabado 15</field>
+                <field name="expression_label">gravado15</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="l10n_hn_sar_5" model="account.report.column">
+                <field name="name">Grabado 18</field>
+                <field name="expression_label">gravado18</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="l10n_hn_sar_6" model="account.report.column">
+                <field name="name">Exento</field>
+                <field name="expression_label">exento</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="l10n_hn_sar_7" model="account.report.column">
+                <field name="name">Exe Exportación</field>
+                <field name="expression_label">exexport</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="l10n_hn_sar_8" model="account.report.column">
+                <field name="name">Exonerado</field>
+                <field name="expression_label">exonerado</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="l10n_hn_sar_9" model="account.report.column">
+                <field name="name">ISV 15</field>
+                <field name="expression_label">impuesto15</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="l10n_hn_sar_10" model="account.report.column">
+                <field name="name">ISV 18</field>
+                <field name="expression_label">impuesto18</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="l10n_hn_sar_11" model="account.report.column">
+                <field name="name">Total</field>
+                <field name="expression_label">total</field>
+                <field name="figure_type">monetary</field>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="line_l10n_hn_name" model="account.report.line">
+                <field name="name">Listado por Fechas de Factura</field>
+            </record> 
+        </field>
+    </record>
+    <record id="action_l10n_hn_sar" model="ir.actions.client">
+        <field name="name">Reporte de ventas</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('l10n_hn_report.report_l10n_hn_sar_libro')}"/>
+    </record>
+
+    <!-- menuitem en menuitems.xml -->
+
+    <record id="report_l10n_hn_sar_libro_compras" model="account.report">
+        <field name="name">Reporte de Compras</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_journals" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <!--<field name="line_template">l10n_hn_report.l10n_hn_sar_template</field>
+        <field name="main_template">l10n_hn_report.l10n_hn_sar_main_template</field>-->
+        <field name="filter_multi_company">selector</field>
+        <field name="custom_handler_model_id" ref="model_l10n_hn_sar_libro_compras"/>
+        <field name="column_ids">
+            <record id="l10n_hn_sar_p1" model="account.report.column">
+                <field name="name">No. Documento</field>
+                <field name="expression_label">factura</field>
+               
+            </record>
+            <record id="l10n_hn_sar_p2" model="account.report.column">
+                <field name="name">Proveedor</field>
+                <field name="expression_label">empresa</field>
+               
+            </record>
+            <record id="l10n_hn_sar_p3" model="account.report.column">
+                <field name="name">RTN</field>
+                <field name="expression_label">rtn</field>
+               
+            </record>
+            <record id="l10n_hn_sar_p4" model="account.report.column">
+                <field name="name">Grabado 15</field>
+                <field name="expression_label">gravado15</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="l10n_hn_sar_p5" model="account.report.column">
+                <field name="name">Grabado 18</field>
+                <field name="expression_label">gravado18</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="l10n_hn_sar_p6" model="account.report.column">
+                <field name="name">Importación</field>
+                <field name="expression_label">isvimp</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="l10n_hn_sar_p7" model="account.report.column">
+                <field name="name">Exe Importación</field>
+                <field name="expression_label">exeimp</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="l10n_hn_sar_p8" model="account.report.column">
+                <field name="name">Importe Exe</field>
+                <field name="expression_label">exento</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="l10n_hn_sar_p9" model="account.report.column">
+                <field name="name">Importe Exo</field>
+                <field name="expression_label">exonerado</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="l10n_hn_sar_p10" model="account.report.column">
+                <field name="name">ISV 15</field>
+                <field name="expression_label">impuesto15</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="l10n_hn_sar_p11" model="account.report.column">
+                <field name="name">ISV 18</field>
+                <field name="expression_label">impuesto18</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="l10n_hn_sar_p12" model="account.report.column">
+                <field name="name">Total</field>
+                <field name="expression_label">total</field>
+                <field name="figure_type">monetary</field>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="line_l10n_hn_name_purchases" model="account.report.line">
+                <field name="name">Listado por Fechas de Factura</field>
+            </record> 
+        </field>
+    </record>
+    <record id="action_l10n_hn_sar_compras" model="ir.actions.client">
+            <field name="name">Reporte de Compras</field>
+            <field name="tag">account_report</field>
+            <field name="context" eval="{'report_id': ref('l10n_hn_report.report_l10n_hn_sar_libro_compras')}"/>
+        </record>
+         <!-- menuitem en menuitems.xml -->
+</odoo>

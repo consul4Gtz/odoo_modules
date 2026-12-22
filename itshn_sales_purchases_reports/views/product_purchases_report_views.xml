@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- vista search -->
+    <record id="view_product_purchases_report_search" model="ir.ui.view">
+        <field name="name">product.purchases.report.search</field>
+        <field name="model">product.purchases.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="type"/>
+                <field name="document"/>
+                <field name="accounting_date"/>
+                <field name="due_date" />
+                <field name="supplier" />
+                <field name="subtotal"/>
+                <field name="tax_total"/>
+                <field name="product"/>
+                <field name="category_id"/>
+                <field name="reference"/>
+
+                <group>
+                    <filter string="Tipo" name="type" domain="[]" context="{'group_by':'type'}"/>
+                    <filter string="Documento" name="document" domain="[]" context="{'group_by':'document'}"/>
+                    <filter string="Proveedor" name="supplier" domain="[]" context="{'group_by':'supplier'}"/>
+                    <filter string="Fecha Contabilización" name="accounting_date" domain="[]" context="{'group_by':'accounting_date'}"/>
+                    <filter string="Producto" name="product" domain="[]" context="{'group_by':'product'}"/>
+                    <filter string="Referencia" name="reference" domain="[]" context="{'group_by':'reference'}"/>
+                    <filter string="Categoría" name="category" domain="[]" context="{'group_by':'category_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- View product.purchases.report View List -->
+    <record id="view_product_purchases_report_list" model="ir.ui.view">
+        <field name="name">view.product.purchases.report.list</field>
+        <field name="model">product.purchases.report</field>
+        <field name="arch" type="xml">
+            <list create="false" >
+                <field name="type"/>
+                <field name="document"/>
+                <field name="accounting_date" width="200"/>
+                <field name="due_date" width="200"/>
+                
+                <field name="supplier" width="300"/>
+                <field name="reference"/>
+                <field name="product" width="350"/>
+                <field name="category_id" width="200"/>
+                
+                <field name="quantity"/>
+                <field name="price" widget="monetary" options="{'currency_field': 'currency_local_id'}" />
+                <field name="subtotal" string="Total Compra" sum="subtotal" widget="monetary" options="{'currency_field': 'currency_local_id'}"/>
+                <field name="tax_total" column_invisible="1"/>
+                <field name="total_purchase" column_invisible="1"/>
+                <field name="currency" column_invisible="1"/>
+                <field name="currency_local_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Action product.purchases.report -->
+    <record id="action_product_purchases_report" model="ir.actions.act_window">
+        <field name="name">Reporte de Compras por Producto</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">product.purchases.report</field>
+        <field name="view_mode">list</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

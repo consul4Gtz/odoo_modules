@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- QWeb Reports -->
+    <template id="report_invoice_document_hn" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[hasclass('page', 'mb-4')]" position="inside">
+            <t t-set="issue_address">
+                <issue_address t-field="o.journal_id.l10n_hn_address_issued_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}' />
+                <div t-if="o.journal_id.l10n_hn_address_issued_id.vat" class="mt16">
+                    <t t-if="o.company_id.account_fiscal_country_id.vat_label" t-esc="o.company_id.account_fiscal_country_id.vat_label" id="inv_tax_id_label"/>
+                    <t t-else="">Tax ID</t>: <span t-field="o.journal_id.l10n_hn_address_issued_id.vat"/></div>
+            </t>
+            <span t-if="o.journal_id.l10n_hn_address_issued_id"><b>Issuing address:</b></span><span t-esc="issue_address" t-if="o.journal_id.l10n_hn_address_issued_id"/>
+        </xpath>
+        <xpath expr="//div[@id='informations']" position="before">
+            <div id="l10n_hn" class="row mt32 mb32" t-if="o.l10n_hn_edi_cai_id">
+                <div class="col-auto mw-100 mb-2">
+                    <t t-set="min_range_number" t-value="'%s%s-%s' % (o.l10n_hn_edi_sequence_id.prefix, o.l10n_latam_document_type_id.code, str(o.l10n_hn_edi_sequence_id.l10n_hn_min_range_number).zfill(o.l10n_hn_edi_sequence_id.padding))"/>
+                    <t t-set="max_range_number" t-value="'%s%s-%s' % (o.l10n_hn_edi_sequence_id.prefix, o.l10n_latam_document_type_id.code, str(o.l10n_hn_edi_sequence_id.l10n_hn_max_range_number).zfill(o.l10n_hn_edi_sequence_id.padding))"/>
+                    Range: <span t-esc="min_range_number"/> -
+                    <span t-esc="max_range_number"/><br/>
+                    Limit Date: <b><span t-field="o.l10n_hn_edi_cai_id.authorization_end_date"/></b><br/>
+                    <b>CAI: <b><span t-field="o.l10n_hn_edi_cai_id.name"/></b></b>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//div[@t-if='not is_html_empty(o.narration)']" position="after">
+            <t t-if="o.l10n_hn_edi_cai_id">
+                <!-- DETALLES FISCALES Y TOTAL DEL LINEAS PARA USD-->
+                <div class="text-center" style="border-top: 1px solid black;">
+                    <div class="row">
+                        <div class="col-8 mt-1" style="height: 160px; ">
+                            <div class="mt-1 text-left h-50" style="border: 1px solid black;" t-if="o.invoice_origin">
+                                Reference #<span t-field="o.invoice_origin"/>
+                            </div>
+                            <div class="mt-1 text-left h-50" style="border: 1px solid black;">
+                                Monto en letras : <b><span t-esc="o._l10n_hn_edi_cfdi_amount_to_text()"/></b> <br/>
+                                <span>La Factura es beneficio de todos, Exijala!</span><br/>
+                                <span>Original / Cliente, Copia1 / Emisor, Copia2 / Contabilidad</span>
+                            </div>
+                        </div>
+                        <!-- Section o get totals -->
+                        <t t-set="conteo" t-value="0"/>
+                        <t t-set="descuento" t-value="0.00"/>
+                        <t t-set="descuento_signed" t-value="0.00"/>
+                        <t t-set="exento" t-value="0.00"/>
+                        <t t-set="exonerado" t-value="0.00"/>
+                        <t t-set="isv15" t-value="0.00"/>
+                        <t t-set="isv18" t-value="0.00"/>
+                        <t t-set="gravado_con_impuesto" t-value="0.00"/>
+                        <t t-set="gravado" t-value="0.00"/>
+                        <t t-set="current_subtotal" t-value="0"/>
+                        <t t-set="lines" t-value="o.invoice_line_ids.sorted(key=lambda l: (-l.sequence, l.date, l.move_name, -l.id), reverse=True)"/>
+                        <t t-foreach="lines" t-as="line">
+                            <t t-foreach="line" t-as="impuesto">
+                                <t t-if="impuesto.tax_ids.name == 'ISV 15%'">
+                                    <t t-set="isv15" t-value="isv15 + ((impuesto.price_unit * impuesto.quantity) * 0.15)"/>
+                                </t>
+                                <t t-if="impuesto.tax_ids.name == 'ISV 18%'">
+                                    <t t-set="isv18" t-value="isv15 + ((impuesto.price_unit * impuesto.quantity) * 0.18)"/>
+                                </t>
+                                <t t-if="impuesto.tax_ids.name == 'ISV 15%' or impuesto.tax_ids.name == 'ISV 18%'">
+                                    <t t-set="gravado" t-value="gravado + (impuesto.price_unit * impuesto.quantity) - (isv18 + isv15)"/>
+                                </t>
+                                <t t-if="impuesto.tax_ids.name == 'EXEISV'">
+                                    <t t-set="exento" t-value="exento + (impuesto.price_unit * impuesto.quantity)"/>
+                                </t>
+                                <t t-if="impuesto.tax_ids.name == 'EXOISV'">
+                                    <t t-set="exonerado" t-value="exonerado + (impuesto.price_unit * impuesto.quantity)"/>
+                                </t>
+                            </t>
+                        </t>
+                        <div class="col-4 mt-1">
+                            <div>
+                                <table class="float-right">
+                                    <tr>
+                                        <td class="text-left"><strong>Total Exonerado</strong></td>
+                                        <td/>
+                                        <td class="text-right">
+                                            <span t-esc="exonerado" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-left"><strong>Total Exento</strong></td>
+                                        <td/>
+                                        <td class="text-right">
+                                            <span t-esc="exento" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-left"><strong>Descuento y rebajas </strong></td>
+                                        <td/>
+                                        <td class="text-right">
+                                            <span t-esc="descuento" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-left"><strong>Subtotal</strong></td>
+                                        <td/>
+                                        <td class="text-right">
+                                            <span t-esc="gravado + exento + exonerado" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-left"><strong>Importe Gravado</strong></td>
+                                        <td/>
+                                        <td class="text-right">
+                                            <span class="text-right" t-esc="gravado" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-left"><strong>ISV 15%</strong></td>
+                                        <td/>
+                                        <td class="text-right">
+                                            <span t-esc="isv15" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-left"><strong>ISV 18%</strong></td>
+                                        <td/>
+                                        <td class="text-right">
+                                            <span t-esc="isv18" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-left"><strong>Total</strong></td>
+                                        <td/>
+                                        <td class="text-right o_price_total">
+                                            <span t-field="o.amount_total"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 mt-1">
+                            <div class="col-12 text-left" style="border: 1px solid black;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6 mt-1 text-left">
+                            <div t-if="report_type == 'pdf'">
+                                Total: <span t-field="o.amount_total"/>
+                            </div>
+                        </div>
+                        <div class="col-6 mt-1 text-right">
+                            <span>Fecha: <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y/%m/%d %H:%M')"/></span>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+</odoo>

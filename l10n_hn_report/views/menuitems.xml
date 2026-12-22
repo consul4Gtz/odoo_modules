@@ -1,0 +1,11 @@
+<odoo>
+    <menuitem id="menu__ledger_books" name="Libros contables" parent="account.menu_finance_reports" sequence="30"/>
+        <menuitem id="menu_inventory_report_wizard" name="Libro de inventarios" parent="menu__ledger_books" action="action_inventory_report_wizard" sequence="10"/> 
+    <!-- menu items - dependencia en los inventarios por los momentos -->
+        <menuitem id="menu_sales_ledger_report_wizard" name="Libro de ventas" parent="menu__ledger_books" action="action_sales_ledger_report_wizard" sequence="20"/> 
+        <menuitem id="menu_purchases_ledger_report_wizard" name="Libro de compras" parent="menu__ledger_books" action="action_purchases_ledger_report_wizard" sequence="30"/> 
+        <menuitem id="menu_l10n_hn_sar" name="Reporte de ventas" action="action_l10n_hn_sar" parent="menu__ledger_books" groups="account.group_account_user" sequence="40"/>
+        
+         <menuitem id="menu_l10n_hn_sar_p" name="Reporte de compras" action="action_l10n_hn_sar_compras" parent="menu__ledger_books" groups="account.group_account_user" sequence="50"/>
+
+</odoo>

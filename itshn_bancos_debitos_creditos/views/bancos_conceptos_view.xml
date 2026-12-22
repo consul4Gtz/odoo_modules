@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_bancos_conceptos_form" model="ir.ui.view">
+        <field name="name">itshn.bancos.conceptos.form</field>
+        <field name="model">itshn.bancos.conceptos</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="button_validar" string="Validar" type="object" class="oe_highlight" invisible="estado != 'borrador'"/>
+                    <button name="button_disable" string="Desactivar" type="object" class="oe_highlight" invisible="estado != 'activo'"/>
+                    <field name="estado" widget="statusbar"/>
+                    <button name="toggle_active" type="object" class="oe_read_only" string="Unarchive" invisible="active == False"/>
+                    <button name="toggle_active" type="object" class="oe_read_only" string="Archive" invisible="active == True "/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="active" invisible="1"/>
+                        <field name="name" readonly="estado == 'activo'"/>
+                        <field name="tipo" readonly="estado == 'activo'"/>
+                        <field name="cuenta_id" readonly="estado == 'activo'"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_account_account_form_inherit" model="ir.ui.view">
+        <field name="name">account.account.form.inherit</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_form"/>
+        <field name="arch" type="xml">
+            <field name="group_id" position="after">
+                <field name="es_banco"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_bancos_conceptos_list" model="ir.ui.view">
+        <field name="name">itshn.bancos.conceptos.list</field>
+        <field name="model">itshn.bancos.conceptos</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="active" column_invisible="1"/>
+                <field name="id" readonly="True"/>
+                <field name="name"/>
+                <field name="cuenta_id"/>
+                <field name="tipo"/>
+                <field name="estado"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_bancos_conceptos" model="ir.actions.act_window">
+        <field name="name">Conceptos Bancarios</field>
+        <field name="res_model">itshn.bancos.conceptos</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                <p>Sin registros.</p>
+            </p>
+    </field>
+
+    </record>
+
+    <record id="view_bancos_documento_list" model="ir.ui.view">
+        <field name="name">itshn.bancos.documento.list</field>
+        <field name="model">itshn.bancos.documento</field>
+        <field name="arch" type="xml">
+            <list string="Documentos bancarios">
+                <field name="name"/>
+                <field name="fecha"/>
+                <field name="cuenta_id"/>
+                <field name="moneda_id"/>
+                <field name="estado"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_bancos_documento_form" model="ir.ui.view">
+        <field name="name">itshn.bancos.documento.form</field>
+        <field name="model">itshn.bancos.documento</field>
+        <field name="arch" type="xml">
+            <form string="Documento bancario">
+                <header>
+                    <field name="estado" widget="statusbar" statusbar_visible="borrador,publicado"/>
+                    <button name="button_publicar" string="Publicar" type="object" class="btn-primary" invisible="estado != 'borrador'"/>
+                    <button name="button_cancelar" string="Cancelar" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                 <div class="oe_title">
+                    <label for="name" class="oe_edit_only"/>
+                    <h1><field name="name" style="font-size: 24px;" readonly="1"/></h1> <!-- Modificado aquí -->
+                </div>
+                    <group>
+                        <group>
+                        <field name="referencia" readonly="estado != 'borrador'"/>
+                        <field name="fecha" readonly="estado != 'borrador'"/>
+                        <field name="diario_id" readonly="estado != 'borrador'"/>
+                    </group>
+                    <group>
+                        <field name="cuenta_id" readonly="estado != 'borrador'"/>
+                        <field name="moneda_id" readonly="estado != 'borrador'"/>
+                        <field name="compania_id" readonly="estado != 'borrador'"/>
+                    </group>
+                    </group>
+                    <notebook>
+                        <page string="Líneas">
+                            <field name="line_ids" mode="list" readonly="estado != 'borrador'">
+                                <list editable="bottom">
+                                    <field name="concepto_id"/>
+                                    <field name="tipo" />
+                                    <field name="etiqueta"/>
+                                    <field name="monto"/>
+                                    <field name="debit" string="Debito"/>
+                                    <field name="credit" string="Credito"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="analytic_distribution" string="Cuenta Analítica" widget="analytic_distribution"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Asiento Contable">
+                            <field name="asiento_id" readonly="1">
+                                <form>
+                                    <field name="line_ids" widget="one2many_list" >
+                                        <list editable="bottom">
+                                            <field name="account_id"/>
+                                            <field name="debit"/>
+                                            <field name="credit"/>
+                                            <field name="amount_currency"/>
+                                        </list>
+                                    </field>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="menu_action_bancos_documento" model="ir.actions.act_window">
+    <field name="name">Documentos bancarios</field>
+    <field name="res_model">itshn.bancos.documento</field>
+    <field name="view_mode">list,form</field>
+    <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                <p>Sin registros.</p>
+            </p>
+    </field>
+</record>
+
+<menuitem id="menu_bancos_documento" 
+          name="Debito y credito bancos" 
+          parent="account.menu_finance_entries" 
+          action="menu_action_bancos_documento" 
+          sequence="100"/>
+
+    <menuitem id="account_account_menu_banks" parent="account.menu_finance_configuration" name="Bancos" groups="account.group_account_manager" sequence="15">
+            <menuitem id="menu_bancos_conceptos" name="Conceptos bancarios" sequence="20" action="action_bancos_conceptos"/>
+    </menuitem>
+    
+</odoo>

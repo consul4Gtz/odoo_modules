@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <report 
+        id="bancos_documento_report"
+        model="itshn.bancos.documento" 
+        string="Documento Bancario" 
+        report_type="qweb-pdf"
+        name="itshn_bancos_debitos_creditos.bancos_documento_report_view" 
+        file="itshn_bancos_debitos_creditos.bancos_documento_report_view" 
+        menu="True"/>
+
+        <template id="bancos_documento_report_view">
+            <t t-call="web.html_container">
+                <t t-call="web.basic_layout">
+                    <t t-foreach="docs" t-as="o">
+                       <div class="page">
+                    <div class="header">
+                        <div class="row" style="border-bottom:2px solid black;">
+                            <div class="col-4">
+                                <img t-if="o.compania_id.logo" t-att-src="image_data_uri(o.compania_id.logo)" style="max-height: 80px;" alt="Logo"/>
+                            </div>
+                            <div class="col-8">
+                                <b>
+                                    <span t-field="o.compania_id"/>
+                                </b>
+                                <br/>
+                                <span>RTN</span>
+                                <span t-field="o.compania_id.vat"/>
+                                <br/>
+                                <span t-field="o.compania_id.street"/>
+                                <br/>
+                                <span>Tel.</span>
+                                <span t-field="o.compania_id.phone"/>
+                                <span>/</span>
+                                <span>Email:</span>
+                                <span t-field="o.compania_id.email"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="body">
+                        <div class="row" style="margin-top:20px">
+                            <div class="col-12">
+                                <h2 t-field="o.name"/>
+                            </div>
+                        </div>
+                        <div class="row" style="margin-top:20px">
+                            <div class="col-6">
+                                <b><span>Fecha de Documento:</span></b>
+                                <span t-field="o.fecha"/>
+                            </div>
+                            <div class="col-6">
+                                <b><span>Moneda:</span></b>
+                                <span t-field="o.moneda_id"/>
+                                <br/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <b><span>Cuenta de Banco:</span></b>
+                                <span t-field="o.cuenta_id"/>
+                                <br/>
+                                <b><span>Referencia:</span></b>
+                                <span t-field="o.referencia"/>
+                                <br/>
+                                <b><span>Asiento Contable:</span></b>
+                                <span t-field="o.asiento_id"/>
+                            </div>
+                        </div>
+                        <div class="row" style="margin-top:20px">
+                            <table class="table table-sm o_main_table">
+                                <thead>
+                                    <tr>
+                                        <th>Concepto</th>
+                                        <th>Tipo</th>
+                                        <th>Descripcion</th>
+                                        <th>Monto</th>
+                                        <th>Etiqueta Analitica</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="o.line_ids" t-as="line">
+                                        <td>
+                                            <span t-field="line.concepto_id.name"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="line.tipo"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="line.etiqueta"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="line.monto"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="line.analytic_tag_ids"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="footer">
+                        <div class="row" style="">
+                            <div class="col-6"/>
+                            <div class="col-6" style="margin-top:10px">
+                                <table class="table table-condensed">
+                                    <tr>
+                                        <td>
+                                            <strong>Total Débito</strong>
+                                        </td>
+                                        <td class="text-right" style="text-align:right">
+                                            <span t-esc="sum(line.debit for line in o.line_ids)" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.moneda_id}"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Total Crédito</strong>
+                                        </td>
+                                        <td class="text-right" style="text-align:right">
+                                            <span t-esc="sum(line.credit for line in o.line_ids)" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.moneda_id}"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="row" style="border-top: 1px solid black">
+                            <div class="col-12">
+                                <span>Pagina</span>
+                                <span class="page"/>
+                                <span>/</span>
+                                <span class="topage"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+            
+</odoo>

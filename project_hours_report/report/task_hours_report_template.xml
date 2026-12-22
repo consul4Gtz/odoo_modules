@@ -1,0 +1,114 @@
+<odoo>
+    <template id="task_hours_report_template">
+        <t t-foreach="docs" t-as="o">
+            <t t-call="web.basic_layout">
+                <t t-set="company" t-value="env.company" />
+                <div class="page">
+                <!-- Encabezado -->
+                <div class="header">
+                    <div class="row" style="border-bottom:1px solid black; padding-bottom: 10px;">
+                        <div class="col-3" style="margin-bottom:10px;">
+                            <img t-if="o.get_user_company().logo" t-att-src="image_data_uri(o.get_user_company().logo)" style="max-width:100%; max-height:80px; object-fit:contain;margin-top:20px" alt="Logo"/>
+                        </div>
+                        <div class="col-9" style="text-align:center;line-height: normal;">
+                            <b>
+                                <span t-field="o.get_user_company().name"/>
+                            </b>
+                            <br/>
+                            <span t-field="o.get_user_company().street"/>
+                            <span>,</span>
+                            <span t-field="o.get_user_company().city"/>
+                            <span>,</span>
+                            <span t-field="o.get_user_company().state_id.code"/>
+                            <span t-field="o.get_user_company().country_id.code"/>
+                            <br/>
+                            <span>Tel.</span>
+                            <span t-field="o.get_user_company().phone"/>
+                            <span>,</span>
+                            <!-- <span t-field="o.get_user_company().mobile"/> -->
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <h2>Control de horas ejecutadas</h2>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <strong>Cliente:</strong>
+                        <span t-field="o.cliente_id"/>
+                        <br/>
+                        <strong>Nivel:</strong>
+                        <span t-field="o.tag_ids"/>
+                    </div>
+                    <div class="col-6">
+                        <strong>Horas Presupuestadas:</strong>
+                        <span t-field="o.allocated_hours"/>
+                        <br/>
+                        <strong>Fecha Limite:</strong>
+                        <span t-esc="o.date_deadline and o.date_deadline.strftime('%d/%m/%Y') or ''"/>
+
+                    </div>
+                </div>
+                <!-- Tabla de datos -->
+                <div class="table-section" style="margin-top: 20px;">
+                    <table class="table table-condensed">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Consultor</th>
+                                <th>Descripción</th>
+                                <th>Horas</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Variable para calcular el total -->
+                            <t t-set="total_hours" t-value="0.0"/>
+                            <t t-foreach="o.timesheet_ids" t-as="line">
+                                <tr>
+                                    <!-- Formatear la fecha -->
+                                    <td>
+                                        <t t-esc="line.date.strftime('%d/%m/%Y')"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="line.user_id.partner_id.name"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="line.name"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="line.unit_amount" t-options="{'widget': 'duration', 'digital': True, 'unit': 'hour', 'round': 'minute'}"/>
+                                        <!-- Acumular total -->
+                                        <t t-set="total_hours" t-value="total_hours + line.unit_amount"/>
+                                    </td>
+                                </tr>
+                            </t>
+                            <!-- Mostrar el total -->
+                            <tr style="font-weight: bold;">
+                                <td colspan="3" style="text-align: right;">Total de Horas:</td>
+                                <td>
+                                    <t t-esc="total_hours" t-options="{'widget': 'duration', 'digital': True, 'unit': 'hour', 'round': 'minute'}"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="footer" style="border-top:1px solid black;">
+                    <div class="row">
+                        <div class="col-6" style="text-align:left">
+                Página:
+                
+                            <span class="page"/> / 
+                            <span class="topage"/>
+                        </div>
+                        <div class="col-6" style="text-align:right">
+                            <span>Fecha:
+                    
+                                <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %I:%M:%S %p')"/></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </t>
+        </t>
+    </template>
+</odoo>

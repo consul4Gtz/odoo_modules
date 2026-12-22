@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    
+
+    <record model="ir.ui.view" id="whtax_report_tree_view">
+        <field name="name">account.withholding.line.tree</field>
+        <field name="model">account.withholding.line</field>
+        <field name="arch" type="xml">
+            <list string="Retenciones" create="0">
+                <field name="withholding_id"/>
+                <field name="partner_id"/>
+                <field name="tax_id"/>
+                <field name="invoice_id" invisible="1"/>
+                <field name="invoice_name" />
+                <field name="invoice_ref"/>
+                <field name="account_date"/>
+                <field name="wtax_id"/>
+                <field name="wtax_code"/>
+                <field name="base_amount" sum="Total"/>
+                <field name="wtax_amount" sum="Total"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="parent_state"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record model="ir.ui.view" id="whtax_report_search_view">
+        <field name="name">account.withholding.line.search</field>
+        <field name="model">account.withholding.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id" operator="child_of"/>
+                <field name="tax_id"/>
+                <field name="invoice_id" operator="child_of"/>
+                <field name="wtax_id" operator="child_of"/>
+                <separator/>
+                <filter name="draft" string="Borrador" domain="[('parent_state','=','draft')]"/>
+                <filter name="posted" string="Publicado" domain="[('parent_state', '=', 'posted')]"/>
+                <filter name="cancel" string="Cancelado" domain="[('parent_state', '=', 'cancel')]"/>
+                <group>
+                    <filter name="parent_state" string="Estado" context="{'group_by':'parent_state'}"/>
+                    <filter name="partner" string="Proveedor" context="{'group_by':'partner_id'}"/>
+                    <filter name="wtax" string="Withholding" context="{'group_by':'wtax_id'}"/>
+                    <separator/>
+                    <filter string="Fecha contable" name="accountdate" context="{'group_by': 'account_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+    <record model="ir.ui.view" id="view_whtax_report_graph">
+        <field name="name">account.withholding.line.graph</field>
+        <field name="model">account.withholding.line</field>
+        <field name="arch" type="xml">
+            <graph string="Retenciones">
+                <field name="wtax_id"/>
+                <field name="wtax_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_whtax_report_pivot">
+        <field name="name">account.withholding.line.pivot</field>
+        <field name="model">account.withholding.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Retenciones">
+                <field name="wtax_id" type="row"/>
+                <field name="wtax_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="whtax_report_act_window">
+        <field name="name">Retenciones</field>
+        <field name="res_model">account.withholding.line</field>
+        <field name="view_mode">list,pivot,graph</field>
+    </record>
+
+    <menuitem id="whtax_report_menu"
+            name="Withholding Analysis"
+            parent="account.account_reports_management_menu"
+            action="whtax_report_act_window"
+            sequence="25"/>
+
+</odoo>
